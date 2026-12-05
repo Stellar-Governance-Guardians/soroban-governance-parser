@@ -1,0 +1,121 @@
+name: seed-capture
+
+# Fresh, machine-produced governance evidence on live testnet.
+#
+# The seed-v2 corpus has no getEvents capture, so nothing in the repo proves
+# that the parser's decoded events agree with what the RPC serves. This
+# workflow closes that gap the only honest way: it deploys the SHA-pinned
+# upstream governors with throwaway keys generated inside the job, funds them
+# from the public testnet friendbot (no repository secrets), seeds real
+# delegations/proposals/votes, and captures the raw RPC answers immediately —
+# while the ledgers are still inside the RPC retention window.
+#
+# Output: a branch named fixtures/seed-v3-<run id> containing
+# tests/fixtures/seed-v3/ (verbatim responses + provenance + a derived
+# verification report). The job never pushes to main; a human opens the PR.
+#
+# Manual only: seeding spends real testnet transactions and is not part of the
+# PR gate. Nothing here is required for offline tests, which read committed
+# files only.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seed-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    name: seed, capture, verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      # Pinned Stellar CLI (the tool the committed seed scripts drive). The
+      # sha256 is the release asset digest published by the GitHub release API.
+      STELLAR_CLI_VERSION: "28.1.0"
+      STELLAR_CLI_SHA256: "c1680deee94301d33ada7a17f98411e642a4248c727afbd2e43050d345746462"
+      SGP_FIXTURES_SUBDIR: seed-v3
+      SGP_MIN_PROPOSALS: "6"
+      SGP_MIN_DELEGATES: "5"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: scripts/seed-v2/package-lock.json
+      - name: install Stellar CLI (pinned, checksum verified)
+        run: |
+          set -euo pipefail
+          url="https://github.com/stellar/stellar-cli/releases/download/v${STELLAR_CLI_VERSION}/stellar-cli-${STELLAR_CLI_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          curl -fsSL --retry 5 --retry-connrefused -o /tmp/stellar-cli.tar.gz "$url"
+          echo "${STELLAR_CLI_SHA256}  /tmp/stellar-cli.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/stellar-cli.tar.gz -C /usr/local/bin stellar
+          stellar version
+      - name: verify committed upstream wasm against the pin
+        run: python3 scripts/check-wasm-fixtures.py
+      - name: install seed dependencies
+        working-directory: scripts/seed-v2
+        run: npm ci
+      - name: deploy the pinned upstream governors on testnet
+        working-directory: scripts/seed-v2
+        run: node deploy.js
+      - name: seed delegations, proposals and votes
+        working-directory: scripts/seed-v2
+        run: node seed.js
+      - name: capture getEvents while the ledgers are in retention
+        working-directory: scripts/seed-v2
+        run: node capture-events.js
+      - name: curate the committed corpus
+        working-directory: scripts/seed-v2
+        run: node capture-fixtures.js
+      - name: verify the captured events against the transaction captures
+        working-directory: scripts/seed-v2
+        run: node verify-events.js
+      - name: write corpus README with this run's provenance
+        run: bash scripts/seed-v2/write-corpus-readme.sh
+      - name: assert the corpus has the expected shape
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const dir = 'tests/fixtures/seed-v3';
+          const index = JSON.parse(fs.readFileSync(`${dir}/index.json`, 'utf8'));
+          const byMethod = {};
+          for (const f of index.fixtures) byMethod[f.method] = (byMethod[f.method] ?? 0) + 1;
+          const events = index.fixtures.filter((f) => f.method === 'getEvents');
+          const eventCount = events.reduce((n, f) => n + (f.eventCount ?? 0), 0);
+          const report = JSON.parse(fs.readFileSync(`${dir}/events-verification.json`, 'utf8'));
+          const fail = (m) => { console.error(`::error::${m}`); process.exit(1); };
+          if (!events.length) fail('no getEvents capture in the corpus');
+          if (eventCount < 30) fail(`only ${eventCount} captured events (expected >= 30 governance events)`);
+          if (report.checks.failed !== 0) fail(`events-verification reports ${report.checks.failed} failures`);
+          if (byMethod.getTransaction < 20) fail(`only ${byMethod.getTransaction} getTransaction captures`);
+          if (byMethod.simulateTransaction < 10) fail(`only ${byMethod.simulateTransaction} simulateTransaction captures`);
+          console.log(`corpus: ${eventCount} events, ${JSON.stringify(byMethod)}`);
+          NODE
+      - name: commit the corpus to a fixtures branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="fixtures/seed-v3-${GITHUB_RUN_ID}"
+          git checkout -b "$branch"
+          git add tests/fixtures/seed-v3
+          if git diff --cached --quiet; then
+            echo "::error::no fixture changes to commit — capture produced nothing"
+            exit 1
+          fi
+          git commit -m "test(fixtures): capture seed-v3 governance events from testnet"
+          git push origin "$branch"
+          {
+            echo "### seed-capture run ${GITHUB_RUN_ID}"
+            echo ""
+            echo "Branch: \`$branch\`"
+            echo ""
+            echo "Open a PR from it to merge the corpus into main."
+          } >> "$GITHUB_STEP_SUMMARY"

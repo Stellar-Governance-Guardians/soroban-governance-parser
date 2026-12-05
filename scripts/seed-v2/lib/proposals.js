@@ -48,6 +48,9 @@ export const SCRIPT3_PROPOSALS = [
       { voterId: 'sgg-delegate-1', support: SUPPORT.for },
       { voterId: 'sgg-delegate-2', support: SUPPORT.for },
       { voterId: 'sgg-delegate-3', support: SUPPORT.for },
+      // One Against vote so every support path (for/against/abstain) is present
+      // in the captured corpus; the proposal still passes on weight.
+      { voterId: 'sgg-delegate-4', support: SUPPORT.against },
     ],
   },
   {
@@ -146,6 +149,8 @@ export const OZ_PROPOSALS = [
       { voterId: 'sgg-delegate-1', support: SUPPORT.for },
       { voterId: 'sgg-delegate-2', support: SUPPORT.for },
       { voterId: 'sgg-delegate-3', support: SUPPORT.for },
+      // Same Against path as the Script3 corpus (see s1).
+      { voterId: 'sgg-delegate-4', support: SUPPORT.against },
     ],
   },
   {
