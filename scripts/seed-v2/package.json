@@ -16,6 +16,8 @@
     "seed": "node seed.js",
     "settle": "node settle.js",
     "capture": "node capture-fixtures.js",
+    "capture-events": "node capture-events.js",
+    "verify-events": "node verify-events.js",
     "verify": "node verify.js",
     "test": "node --test"
   }

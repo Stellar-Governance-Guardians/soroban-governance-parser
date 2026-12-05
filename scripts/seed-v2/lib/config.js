@@ -11,7 +11,10 @@ export const SEED_DIR = join(REPO_ROOT, '.seed');
 export const KEYS_DIR = join(SEED_DIR, 'keys'); // stellar CLI --config-dir (gitignored)
 export const STATE_FILE = join(SEED_DIR, 'state.json');
 export const CAPTURE_DIR = join(SEED_DIR, 'capture');
-export const FIXTURES_DIR = join(REPO_ROOT, 'tests', 'fixtures', 'seed-v2');
+// Fixture corpus directory. Defaults to the committed seed-v2 corpus; a fresh
+// run can target a new corpus (for example SGP_FIXTURES_SUBDIR=seed-v3) without
+// touching the committed one.
+export const FIXTURES_DIR = join(REPO_ROOT, 'tests', 'fixtures', process.env.SGP_FIXTURES_SUBDIR ?? 'seed-v2');
 export const WASM_FIXTURES_DIR = join(FIXTURES_DIR, 'wasms');
 export const DEPLOYMENTS_FILE = join(REPO_ROOT, 'deployments.json');
 export const UPSTREAM_LOCK = join(REPO_ROOT, 'scripts', 'upstream', 'upstream.lock.json');
