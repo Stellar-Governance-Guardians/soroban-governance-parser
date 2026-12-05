@@ -15,7 +15,10 @@ export const CAPTURE_DIR = join(SEED_DIR, 'capture');
 // run can target a new corpus (for example SGP_FIXTURES_SUBDIR=seed-v3) without
 // touching the committed one.
 export const FIXTURES_DIR = join(REPO_ROOT, 'tests', 'fixtures', process.env.SGP_FIXTURES_SUBDIR ?? 'seed-v2');
-export const WASM_FIXTURES_DIR = join(FIXTURES_DIR, 'wasms');
+// Pinned upstream artifacts are shared by every corpus: they are inputs to a
+// seed run, not outputs of one, so this path must NOT follow the corpus override
+// (a fresh seed-v3 run would otherwise look for wasms in an empty directory).
+export const WASM_FIXTURES_DIR = join(REPO_ROOT, 'tests', 'fixtures', 'seed-v2', 'wasms');
 export const DEPLOYMENTS_FILE = join(REPO_ROOT, 'deployments.json');
 export const UPSTREAM_LOCK = join(REPO_ROOT, 'scripts', 'upstream', 'upstream.lock.json');
 
