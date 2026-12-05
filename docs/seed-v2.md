@@ -17,7 +17,9 @@ and curated into committed fixtures by `capture-fixtures.js`.
 | `scripts/seed-v2/deploy.js` | deploys the six contracts, verifies each deploy tx SUCCESS |
 | `scripts/seed-v2/seed.js` | initialize, mint, delegate, propose, vote (idempotent, resumable) |
 | `scripts/seed-v2/settle.js` | close/execute matured proposals |
-| `scripts/seed-v2/capture-fixtures.js` | curate raw captures into `tests/fixtures/seed-v2/` |
+| `scripts/seed-v2/capture-events.js` | capture verbatim `getEvents` responses while the ledgers are inside the RPC retention window |
+| `scripts/seed-v2/capture-fixtures.js` | curate raw captures into `tests/fixtures/seed-v2/` (or `SGP_FIXTURES_SUBDIR`) |
+| `scripts/seed-v2/verify-events.js` | cross-check captured events against the run's `getTransaction` captures |
 | `scripts/seed-v2/verify.js` | offline integrity check of every recorded hash |
 | `scripts/seed-v2/test/` | offline unit tests (Node built-in runner) |
 | `scripts/activity/activity.js` | bounded, idempotent on-chain activity generator (keeps fresh data for the indexer) |
@@ -87,7 +89,14 @@ offline tests in `test/cli-parse.test.js` and by `verify.js`.
 cd scripts/seed-v2
 npm test          # offline parser unit tests
 node verify.js    # every recorded hash is a SUCCESS tx, none is a wasm hash
+node capture-events.js  # verbatim getEvents, <=1000-ledger windows (after seed.js)
+node verify-events.js   # events vs transaction captures, support paths, both governors
 ```
+
+A fresh corpus is produced end to end by `.github/workflows/seed-capture.yml`
+(`workflow_dispatch`), which seeds on a clean runner with throwaway
+friendbot-funded keys and pushes the result to a `fixtures/seed-v3-<run>`
+branch. The workflow never pushes to `main`.
 
 ## Live findings (testnet, 2026-10-08)
 
