@@ -28,6 +28,7 @@
 | What it is | Rust workspace: `ScVal` → human-readable, risk-classified JSON, governor-agnostic and fail-closed |
 | Crates | `crates/core` (sans-IO pipeline), `crates/wasm` (bindings), `crates/cli` (`sgp` operator CLI) |
 | Cross-repo contract | `schemas/governance-v1.graphql` + `schema-v1.json`, v1 additive-only |
+| Supported governors | Script3 (calldata, events, tallies) and OpenZeppelin (calldata, proposal state) — [real deployments and what was verified](docs/supported-governors.md) |
 | WASM package | `sgg-parser-wasm-0.1.0-alpha.2.tgz` — GitHub pre-release with a reproducible sha256, not on npm or crates.io |
 | Evidence | 96 offline tests, captured testnet proposals 0–5 and OZ `o1`–`o6`, 259 raw RPC fixtures ([evidence table](#verified-evidence-live-stellar-testnet-2026-10-05)) |
 | Documentation | <https://stellar-governance-guardians.github.io/soroban-governance-parser/> |
