@@ -1,0 +1,247 @@
+{
+  "$comment": "DERIVED report, not a raw RPC response: verify-events.js summarizes the getEvents and getTransaction captures of one seed run. Evidence is the capture files; this file is a check result.",
+  "generatedAtUtc": "2026-12-05T14:14:12.337Z",
+  "minimums": {
+    "proposals": 6,
+    "delegates": 5
+  },
+  "counts": {
+    "getEventsRequests": 11,
+    "events": 80,
+    "distinctTransactions": 59,
+    "proposals": 12,
+    "votes": 22,
+    "votesBySupport": [
+      0,
+      1,
+      2
+    ],
+    "eventsByContract": {
+      "CA6XYOYTBBO7RXCYRIEXZYDJBPHSVUWR2ZXZ4OVUHPBSMPXQE5XHSZBM": 25,
+      "CAGEKEWQV7GW3ARWIQYIZ4GAWY47G7G6AKWU7HZ3X7FJ3UHMTCXABPSO": 18,
+      "CAH7DDNS6BH5TI7ENGCXA54ONVQAI3DDF3JYPQLBHEAAVK34VQEQNBSI": 17,
+      "CCBU4V3H7SCRT6BSZTFPWGFN76U7NOGDOKDBTOHXWIMVFRLH2KSSMQ4I": 20
+    },
+    "inSuccessfulContractCall": {
+      "fieldPresent": 0,
+      "fieldOmitted": 80,
+      "explicitFalse": 0
+    }
+  },
+  "requests": [
+    {
+      "request": {
+        "startLedger": 6091152,
+        "filters": [
+          {
+            "type": "contract",
+            "contractIds": [
+              "CCBU4V3H7SCRT6BSZTFPWGFN76U7NOGDOKDBTOHXWIMVFRLH2KSSMQ4I"
+            ]
+          }
+        ],
+        "pagination": {
+          "limit": 200
+        }
+      },
+      "capturedAtUtc": "2026-12-05T14:14:11.379Z",
+      "latestLedger": 6091280,
+      "events": 20
+    },
+    {
+      "request": {
+        "filters": [
+          {
+            "type": "contract",
+            "contractIds": [
+              "CCBU4V3H7SCRT6BSZTFPWGFN76U7NOGDOKDBTOHXWIMVFRLH2KSSMQ4I"
+            ]
+          }
+        ],
+        "pagination": {
+          "limit": 200,
+          "cursor": "0026161852685746175-4294967295"
+        }
+      },
+      "capturedAtUtc": "2026-12-05T14:14:11.430Z",
+      "latestLedger": 6091280,
+      "events": 0
+    },
+    {
+      "request": {
+        "startLedger": 6091153,
+        "filters": [
+          {
+            "type": "contract",
+            "contractIds": [
+              "CAH7DDNS6BH5TI7ENGCXA54ONVQAI3DDF3JYPQLBHEAAVK34VQEQNBSI"
+            ]
+          }
+        ],
+        "pagination": {
+          "limit": 200
+        }
+      },
+      "capturedAtUtc": "2026-12-05T14:14:11.483Z",
+      "latestLedger": 6091280,
+      "events": 17
+    },
+    {
+      "request": {
+        "filters": [
+          {
+            "type": "contract",
+            "contractIds": [
+              "CAH7DDNS6BH5TI7ENGCXA54ONVQAI3DDF3JYPQLBHEAAVK34VQEQNBSI"
+            ]
+          }
+        ],
+        "pagination": {
+          "limit": 200,
+          "cursor": "0026161852685746175-4294967295"
+        }
+      },
+      "capturedAtUtc": "2026-12-05T14:14:11.536Z",
+      "latestLedger": 6091280,
+      "events": 0
+    },
+    {
+      "request": {
+        "startLedger": 6091154,
+        "filters": [
+          {
+            "type": "contract",
+            "contractIds": [
+              "CBHRCVFKD5UG5ZUJLCUVHCRF2XFKWSIAB2YKLSKZGHJQCNTY5WXBJ3CY"
+            ]
+          }
+        ],
+        "pagination": {
+          "limit": 200
+        }
+      },
+      "capturedAtUtc": "2026-12-05T14:14:11.586Z",
+      "latestLedger": 6091280,
+      "events": 0
+    },
+    {
+      "request": {
+        "startLedger": 6091155,
+        "filters": [
+          {
+            "type": "contract",
+            "contractIds": [
+              "CA6XYOYTBBO7RXCYRIEXZYDJBPHSVUWR2ZXZ4OVUHPBSMPXQE5XHSZBM"
+            ]
+          }
+        ],
+        "pagination": {
+          "limit": 200
+        }
+      },
+      "capturedAtUtc": "2026-12-05T14:14:11.640Z",
+      "latestLedger": 6091280,
+      "events": 25
+    },
+    {
+      "request": {
+        "filters": [
+          {
+            "type": "contract",
+            "contractIds": [
+              "CA6XYOYTBBO7RXCYRIEXZYDJBPHSVUWR2ZXZ4OVUHPBSMPXQE5XHSZBM"
+            ]
+          }
+        ],
+        "pagination": {
+          "limit": 200,
+          "cursor": "0026161852685746175-4294967295"
+        }
+      },
+      "capturedAtUtc": "2026-12-05T14:14:11.698Z",
+      "latestLedger": 6091280,
+      "events": 0
+    },
+    {
+      "request": {
+        "startLedger": 6091156,
+        "filters": [
+          {
+            "type": "contract",
+            "contractIds": [
+              "CAGEKEWQV7GW3ARWIQYIZ4GAWY47G7G6AKWU7HZ3X7FJ3UHMTCXABPSO"
+            ]
+          }
+        ],
+        "pagination": {
+          "limit": 200
+        }
+      },
+      "capturedAtUtc": "2026-12-05T14:14:11.751Z",
+      "latestLedger": 6091280,
+      "events": 18
+    },
+    {
+      "request": {
+        "filters": [
+          {
+            "type": "contract",
+            "contractIds": [
+              "CAGEKEWQV7GW3ARWIQYIZ4GAWY47G7G6AKWU7HZ3X7FJ3UHMTCXABPSO"
+            ]
+          }
+        ],
+        "pagination": {
+          "limit": 200,
+          "cursor": "0026161852685746175-4294967295"
+        }
+      },
+      "capturedAtUtc": "2026-12-05T14:14:11.800Z",
+      "latestLedger": 6091280,
+      "events": 0
+    },
+    {
+      "request": {
+        "startLedger": 6091157,
+        "filters": [
+          {
+            "type": "contract",
+            "contractIds": [
+              "CB5N6VDOSBVJQWPXJTE226C4ZO7C7NVN6J4PL3L66RONA6BM66GG5X6O"
+            ]
+          }
+        ],
+        "pagination": {
+          "limit": 200
+        }
+      },
+      "capturedAtUtc": "2026-12-05T14:14:11.849Z",
+      "latestLedger": 6091280,
+      "events": 0
+    },
+    {
+      "request": {
+        "startLedger": 6091158,
+        "filters": [
+          {
+            "type": "contract",
+            "contractIds": [
+              "CAXAKWBWCYVWERFLBODZ75RGWBWVUMCEL2PHGOOVYB6C34C2ED2TJSFB"
+            ]
+          }
+        ],
+        "pagination": {
+          "limit": 200
+        }
+      },
+      "capturedAtUtc": "2026-12-05T14:14:11.899Z",
+      "latestLedger": 6091280,
+      "events": 0
+    }
+  ],
+  "checks": {
+    "total": 28,
+    "failed": 0
+  },
+  "failures": []
+}

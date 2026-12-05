@@ -1,0 +1,1273 @@
+{
+  "$comment": "Provenance for committed seed-v2 fixtures. Each entry is a verbatim raw Soroban RPC response copied from .seed/capture/ (gitignored). Regenerate with `node capture-fixtures.js` after a live run.",
+  "generatedAtUtc": "2026-12-05T14:14:11.952Z",
+  "source": ".seed/capture",
+  "fixtures": [
+    {
+      "file": "rpc/0001-getHealth-deploy-start.json",
+      "method": "getHealth",
+      "note": "deploy-start",
+      "capturedAtUtc": "2026-12-05T14:02:56.984Z",
+      "latestLedger": 6091145,
+      "ledgerRetentionWindow": 120960
+    },
+    {
+      "file": "rpc/0002-getTransaction-deploy-script3Votes.json",
+      "method": "getTransaction",
+      "note": "deploy-script3Votes",
+      "capturedAtUtc": "2026-12-05T14:04:00.848Z",
+      "txHash": "bae6ffd64fad890c28c49495786d1c00d7e88946215c003f061bef2e8dcd47b0",
+      "status": "SUCCESS",
+      "ledger": 6091152
+    },
+    {
+      "file": "rpc/0003-getTransaction-deploy-script3Governor.json",
+      "method": "getTransaction",
+      "note": "deploy-script3Governor",
+      "capturedAtUtc": "2026-12-05T14:04:00.900Z",
+      "txHash": "7a31fb857c9ebc65be7bf0e9201a9ce06d70b1c30ec1d20bc4b7f624b5b7ceea",
+      "status": "SUCCESS",
+      "ledger": 6091153
+    },
+    {
+      "file": "rpc/0004-getTransaction-deploy-script3MockSubcall.json",
+      "method": "getTransaction",
+      "note": "deploy-script3MockSubcall",
+      "capturedAtUtc": "2026-12-05T14:04:00.969Z",
+      "txHash": "cafb2fc69280a1d056226088455b0c1ca85c847c8c01abd826365dff1ec96f41",
+      "status": "SUCCESS",
+      "ledger": 6091154
+    },
+    {
+      "file": "rpc/0005-getTransaction-deploy-ozToken.json",
+      "method": "getTransaction",
+      "note": "deploy-ozToken",
+      "capturedAtUtc": "2026-12-05T14:04:01.026Z",
+      "txHash": "8807fa2b306c0a2102e112c350327cbbf1d01697297c502fcdaf0d25a92908da",
+      "status": "SUCCESS",
+      "ledger": 6091155
+    },
+    {
+      "file": "rpc/0006-getTransaction-deploy-ozGovernor.json",
+      "method": "getTransaction",
+      "note": "deploy-ozGovernor",
+      "capturedAtUtc": "2026-12-05T14:04:01.077Z",
+      "txHash": "3f7f443f7a3d5e49ace899b548bf26ebf3856c6869679801796441db48558c89",
+      "status": "SUCCESS",
+      "ledger": 6091156
+    },
+    {
+      "file": "rpc/0007-getTransaction-deploy-ozUpgradeableV1.json",
+      "method": "getTransaction",
+      "note": "deploy-ozUpgradeableV1",
+      "capturedAtUtc": "2026-12-05T14:04:01.129Z",
+      "txHash": "d522ff0d7960a48580ffca6262fff1f0ac0a01b8229e291216f526fd988858d6",
+      "status": "SUCCESS",
+      "ledger": 6091157
+    },
+    {
+      "file": "rpc/0008-getTransaction-deploy-ozMockSubcall.json",
+      "method": "getTransaction",
+      "note": "deploy-ozMockSubcall",
+      "capturedAtUtc": "2026-12-05T14:04:01.180Z",
+      "txHash": "d5c15bff598f8f22dcf9857ab08e2dceb6f7bc1e102bd30eee7abdaaf83863e7",
+      "status": "SUCCESS",
+      "ledger": 6091158
+    },
+    {
+      "file": "rpc/0009-getHealth-seed-start.json",
+      "method": "getHealth",
+      "note": "seed-start",
+      "capturedAtUtc": "2026-12-05T14:04:01.669Z",
+      "latestLedger": 6091158,
+      "ledgerRetentionWindow": 120960
+    },
+    {
+      "file": "rpc/0010-simulateTransaction-simulate-s3-initialize-votes.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-initialize-votes",
+      "capturedAtUtc": "2026-12-05T14:04:01.812Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0012-getTransaction-final-s3-initialize-votes.json",
+      "method": "getTransaction",
+      "note": "final-s3-initialize-votes",
+      "capturedAtUtc": "2026-12-05T14:04:05.133Z",
+      "txHash": "306a8f19bf8e8c5515f89dd950c1d6e1a339485db96755096305a9ab9c474810",
+      "status": "SUCCESS",
+      "ledger": 6091159
+    },
+    {
+      "file": "rpc/0013-simulateTransaction-simulate-s3-initialize-governor.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-initialize-governor",
+      "capturedAtUtc": "2026-12-05T14:04:09.442Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0015-getTransaction-final-s3-initialize-governor.json",
+      "method": "getTransaction",
+      "note": "final-s3-initialize-governor",
+      "capturedAtUtc": "2026-12-05T14:04:14.288Z",
+      "txHash": "51768837c7e92474f34592e05cf84efcd932b7c01b655c0455ce650a0ceaa148",
+      "status": "SUCCESS",
+      "ledger": 6091161
+    },
+    {
+      "file": "rpc/0016-simulateTransaction-simulate-s3-initialize-mock-subcall.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-initialize-mock-subcall",
+      "capturedAtUtc": "2026-12-05T14:04:20.623Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0018-getTransaction-final-s3-initialize-mock-subcall.json",
+      "method": "getTransaction",
+      "note": "final-s3-initialize-mock-subcall",
+      "capturedAtUtc": "2026-12-05T14:04:23.914Z",
+      "txHash": "6930cac85b3c89f39b84775174b3ec17142e3e552d91fffa43585017b23e1083",
+      "status": "SUCCESS",
+      "ledger": 6091163
+    },
+    {
+      "file": "rpc/0019-simulateTransaction-simulate-s3-mint-sgg-deployer.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-mint-sgg-deployer",
+      "capturedAtUtc": "2026-12-05T14:04:30.268Z",
+      "eventCount": 4
+    },
+    {
+      "file": "rpc/0021-getTransaction-final-s3-mint-sgg-deployer.json",
+      "method": "getTransaction",
+      "note": "final-s3-mint-sgg-deployer",
+      "capturedAtUtc": "2026-12-05T14:04:35.094Z",
+      "txHash": "54ae8efdd959e382e01d95624d5e9503641b0c1794b66134630293c7dbdbc9f9",
+      "status": "SUCCESS",
+      "ledger": 6091165
+    },
+    {
+      "file": "rpc/0022-simulateTransaction-simulate-s3-mint-sgg-delegate-1.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-mint-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:04:39.392Z",
+      "eventCount": 4
+    },
+    {
+      "file": "rpc/0024-getTransaction-final-s3-mint-sgg-delegate-1.json",
+      "method": "getTransaction",
+      "note": "final-s3-mint-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:04:44.214Z",
+      "txHash": "722a1cf577fc5cd848ab50c02cbd18c5098eabb823ec9c2b467fbb28d3fa3b76",
+      "status": "SUCCESS",
+      "ledger": 6091167
+    },
+    {
+      "file": "rpc/0025-simulateTransaction-simulate-s3-mint-sgg-delegate-2.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-mint-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:04:50.551Z",
+      "eventCount": 4
+    },
+    {
+      "file": "rpc/0027-getTransaction-final-s3-mint-sgg-delegate-2.json",
+      "method": "getTransaction",
+      "note": "final-s3-mint-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:04:53.827Z",
+      "txHash": "ca44618d748a46c4fb79001ce4f85b3a56d29f3aa0bb5083aaf51c7c5b810da6",
+      "status": "SUCCESS",
+      "ledger": 6091169
+    },
+    {
+      "file": "rpc/0028-simulateTransaction-simulate-s3-mint-sgg-delegate-3.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-mint-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:05:00.165Z",
+      "eventCount": 4
+    },
+    {
+      "file": "rpc/0030-getTransaction-final-s3-mint-sgg-delegate-3.json",
+      "method": "getTransaction",
+      "note": "final-s3-mint-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:05:04.990Z",
+      "txHash": "70ae6bf634d219525054653e9e42fb74cb20dae214162a353bf7fcf4714dfc08",
+      "status": "SUCCESS",
+      "ledger": 6091171
+    },
+    {
+      "file": "rpc/0031-simulateTransaction-simulate-s3-mint-sgg-delegate-4.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-mint-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:05:09.272Z",
+      "eventCount": 4
+    },
+    {
+      "file": "rpc/0033-getTransaction-final-s3-mint-sgg-delegate-4.json",
+      "method": "getTransaction",
+      "note": "final-s3-mint-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:05:14.098Z",
+      "txHash": "1de5c1d03f3336da6c8cbab9b139773a4e9e1dc99f1a4b32acad7aa59020865f",
+      "status": "SUCCESS",
+      "ledger": 6091173
+    },
+    {
+      "file": "rpc/0034-simulateTransaction-simulate-s3-mint-sgg-delegate-5.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-mint-sgg-delegate-5",
+      "capturedAtUtc": "2026-12-05T14:05:20.430Z",
+      "eventCount": 4
+    },
+    {
+      "file": "rpc/0036-getTransaction-final-s3-mint-sgg-delegate-5.json",
+      "method": "getTransaction",
+      "note": "final-s3-mint-sgg-delegate-5",
+      "capturedAtUtc": "2026-12-05T14:05:23.714Z",
+      "txHash": "6cd3d6b1c015f3b98073dfb93f2e4c502d26336ea9a2fbaf7021c595a3e54488",
+      "status": "SUCCESS",
+      "ledger": 6091175
+    },
+    {
+      "file": "rpc/0037-simulateTransaction-simulate-s3-mint-sgg-governor-treasury.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-mint-sgg-governor-treasury",
+      "capturedAtUtc": "2026-12-05T14:05:30.058Z",
+      "eventCount": 4
+    },
+    {
+      "file": "rpc/0039-getTransaction-final-s3-mint-sgg-governor-treasury.json",
+      "method": "getTransaction",
+      "note": "final-s3-mint-sgg-governor-treasury",
+      "capturedAtUtc": "2026-12-05T14:05:34.886Z",
+      "txHash": "0a93542a504761a35e8222058b405c0239d23516960ab8faeebe8694933fbbc7",
+      "status": "SUCCESS",
+      "ledger": 6091177
+    },
+    {
+      "file": "rpc/0040-simulateTransaction-simulate-s3-propose-s1-transfer-executed.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-propose-s1-transfer-executed",
+      "capturedAtUtc": "2026-12-05T14:05:39.187Z",
+      "eventCount": 7
+    },
+    {
+      "file": "rpc/0042-getTransaction-final-s3-propose-s1-transfer-executed.json",
+      "method": "getTransaction",
+      "note": "final-s3-propose-s1-transfer-executed",
+      "capturedAtUtc": "2026-12-05T14:05:44.021Z",
+      "txHash": "ad5f32ed9580d942fbf73aeb0df2a0e875a9c84b51a71ca81a0c9c0dd73e5f17",
+      "status": "SUCCESS",
+      "ledger": 6091179
+    },
+    {
+      "file": "rpc/0043-simulateTransaction-simulate-s3-propose-s2-contract-upgrade.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-propose-s2-contract-upgrade",
+      "capturedAtUtc": "2026-12-05T14:05:50.377Z",
+      "eventCount": 7
+    },
+    {
+      "file": "rpc/0045-getTransaction-final-s3-propose-s2-contract-upgrade.json",
+      "method": "getTransaction",
+      "note": "final-s3-propose-s2-contract-upgrade",
+      "capturedAtUtc": "2026-12-05T14:05:53.654Z",
+      "txHash": "2c4f7922c29869642296db108d62e2f347ace8c00e1baa27616e589ad8ad3ad0",
+      "status": "SUCCESS",
+      "ledger": 6091181
+    },
+    {
+      "file": "rpc/0046-simulateTransaction-simulate-s3-propose-s3-admin-change.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-propose-s3-admin-change",
+      "capturedAtUtc": "2026-12-05T14:06:00.003Z",
+      "eventCount": 7
+    },
+    {
+      "file": "rpc/0048-getTransaction-final-s3-propose-s3-admin-change.json",
+      "method": "getTransaction",
+      "note": "final-s3-propose-s3-admin-change",
+      "capturedAtUtc": "2026-12-05T14:06:04.832Z",
+      "txHash": "64ee015f04c5bcfe1b7ed387fb34446244da09770cc49c04d047c5f6885ee080",
+      "status": "SUCCESS",
+      "ledger": 6091183
+    },
+    {
+      "file": "rpc/0049-simulateTransaction-simulate-s3-propose-s4-unknown-contract-call.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-propose-s4-unknown-contract-call",
+      "capturedAtUtc": "2026-12-05T14:06:09.134Z",
+      "eventCount": 7
+    },
+    {
+      "file": "rpc/0051-getTransaction-final-s3-propose-s4-unknown-contract-call.json",
+      "method": "getTransaction",
+      "note": "final-s3-propose-s4-unknown-contract-call",
+      "capturedAtUtc": "2026-12-05T14:06:13.956Z",
+      "txHash": "66c5a49262d2d270dd10512e8be1e8ab8c7bfb170fc434075f10f9464aea2e0b",
+      "status": "SUCCESS",
+      "ledger": 6091185
+    },
+    {
+      "file": "rpc/0052-simulateTransaction-simulate-s3-propose-s5-failing-quorum.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-propose-s5-failing-quorum",
+      "capturedAtUtc": "2026-12-05T14:06:20.297Z",
+      "eventCount": 7
+    },
+    {
+      "file": "rpc/0054-getTransaction-final-s3-propose-s5-failing-quorum.json",
+      "method": "getTransaction",
+      "note": "final-s3-propose-s5-failing-quorum",
+      "capturedAtUtc": "2026-12-05T14:06:25.159Z",
+      "txHash": "ccc2f77d699bd91b3a5dd5d1e06913d1901285448d5f582ee8015f77c45866b4",
+      "status": "SUCCESS",
+      "ledger": 6091187
+    },
+    {
+      "file": "rpc/0055-simulateTransaction-simulate-s3-propose-s6-abstain-heavy.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-propose-s6-abstain-heavy",
+      "capturedAtUtc": "2026-12-05T14:06:29.458Z",
+      "eventCount": 7
+    },
+    {
+      "file": "rpc/0057-getTransaction-final-s3-propose-s6-abstain-heavy.json",
+      "method": "getTransaction",
+      "note": "final-s3-propose-s6-abstain-heavy",
+      "capturedAtUtc": "2026-12-05T14:06:34.281Z",
+      "txHash": "7ca790641d21b2d6932942b216b1c72db48c601a701812130ce550a01838c772",
+      "status": "SUCCESS",
+      "ledger": 6091189
+    },
+    {
+      "file": "rpc/0058-simulateTransaction-simulate-s3-delegate-sgg-delegate-4.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-delegate-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:06:40.625Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0060-getTransaction-final-s3-delegate-sgg-delegate-4.json",
+      "method": "getTransaction",
+      "note": "final-s3-delegate-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:06:43.898Z",
+      "txHash": "2c28694d8b12dc926f3b57b7c5b6dedd8691a46937f5dd0b07ce654c3e286e2f",
+      "status": "SUCCESS",
+      "ledger": 6091191
+    },
+    {
+      "file": "rpc/0061-simulateTransaction-simulate-s3-delegate-sgg-delegate-5.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-delegate-sgg-delegate-5",
+      "capturedAtUtc": "2026-12-05T14:06:50.240Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0063-getTransaction-final-s3-delegate-sgg-delegate-5.json",
+      "method": "getTransaction",
+      "note": "final-s3-delegate-sgg-delegate-5",
+      "capturedAtUtc": "2026-12-05T14:06:55.069Z",
+      "txHash": "240d9144983ebebdd0f202c956a53c1e437faf118179f70070b191eee7c51cb0",
+      "status": "SUCCESS",
+      "ledger": 6091193
+    },
+    {
+      "file": "rpc/0064-simulateTransaction-simulate-s3-vote-s1-transfer-executed-sgg-delegate-1.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-vote-s1-transfer-executed-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:06:59.361Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0066-getTransaction-final-s3-vote-s1-transfer-executed-sgg-delegate-1.json",
+      "method": "getTransaction",
+      "note": "final-s3-vote-s1-transfer-executed-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:07:04.199Z",
+      "txHash": "74c634454b5fcc0e5a530e88ba1138439e2e4f95c6bbcf0fc5cb0874604445a8",
+      "status": "SUCCESS",
+      "ledger": 6091195
+    },
+    {
+      "file": "rpc/0067-simulateTransaction-simulate-s3-vote-s1-transfer-executed-sgg-delegate-2.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-vote-s1-transfer-executed-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:07:10.552Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0069-getTransaction-final-s3-vote-s1-transfer-executed-sgg-delegate-2.json",
+      "method": "getTransaction",
+      "note": "final-s3-vote-s1-transfer-executed-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:07:13.826Z",
+      "txHash": "8f1f9ede8febd50f8027d33d52981199f6a4975b21ed8457142c5fe6a4ff8024",
+      "status": "SUCCESS",
+      "ledger": 6091197
+    },
+    {
+      "file": "rpc/0070-simulateTransaction-simulate-s3-vote-s1-transfer-executed-sgg-delegate-3.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-vote-s1-transfer-executed-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:07:20.169Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0072-getTransaction-final-s3-vote-s1-transfer-executed-sgg-delegate-3.json",
+      "method": "getTransaction",
+      "note": "final-s3-vote-s1-transfer-executed-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:07:24.988Z",
+      "txHash": "ff2a99857e5e73e73fe46d70a94bc10570b0b590c90d6816d71ae257f250332a",
+      "status": "SUCCESS",
+      "ledger": 6091199
+    },
+    {
+      "file": "rpc/0073-simulateTransaction-simulate-s3-vote-s1-transfer-executed-sgg-delegate-4.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-vote-s1-transfer-executed-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:07:29.275Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0075-getTransaction-final-s3-vote-s1-transfer-executed-sgg-delegate-4.json",
+      "method": "getTransaction",
+      "note": "final-s3-vote-s1-transfer-executed-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:07:34.102Z",
+      "txHash": "e31ea3b57d9a9d1992e261cd622ecb2ccf03d79dc9591ee3f322bd4c64fa02d1",
+      "status": "SUCCESS",
+      "ledger": 6091201
+    },
+    {
+      "file": "rpc/0076-simulateTransaction-simulate-s3-vote-s2-contract-upgrade-sgg-delegate-1.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-vote-s2-contract-upgrade-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:07:40.446Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0078-getTransaction-final-s3-vote-s2-contract-upgrade-sgg-delegate-1.json",
+      "method": "getTransaction",
+      "note": "final-s3-vote-s2-contract-upgrade-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:07:43.719Z",
+      "txHash": "a598f2d3bb0c7e7008e9d18f4e0a12e830dbd31852e6778d15741235f8e21a42",
+      "status": "SUCCESS",
+      "ledger": 6091203
+    },
+    {
+      "file": "rpc/0079-simulateTransaction-simulate-s3-vote-s3-admin-change-sgg-delegate-2.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-vote-s3-admin-change-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:07:50.065Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0081-getTransaction-final-s3-vote-s3-admin-change-sgg-delegate-2.json",
+      "method": "getTransaction",
+      "note": "final-s3-vote-s3-admin-change-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:07:54.894Z",
+      "txHash": "2d2413015841d46f0d82d1d37547d2e4b256dfc44c4d9f105e192df0e932b6b5",
+      "status": "SUCCESS",
+      "ledger": 6091205
+    },
+    {
+      "file": "rpc/0082-simulateTransaction-simulate-s3-vote-s3-admin-change-sgg-delegate-3.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-vote-s3-admin-change-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:07:59.188Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0084-getTransaction-final-s3-vote-s3-admin-change-sgg-delegate-3.json",
+      "method": "getTransaction",
+      "note": "final-s3-vote-s3-admin-change-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:08:04.009Z",
+      "txHash": "6098201a2e978cf52e07a79c29b76d36044929ff557c7d8f06608bacf2fe43fe",
+      "status": "SUCCESS",
+      "ledger": 6091207
+    },
+    {
+      "file": "rpc/0085-simulateTransaction-simulate-s3-vote-s4-unknown-contract-call-sgg-delegate-3.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-vote-s4-unknown-contract-call-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:08:10.345Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0087-getTransaction-final-s3-vote-s4-unknown-contract-call-sgg-delegate-3.json",
+      "method": "getTransaction",
+      "note": "final-s3-vote-s4-unknown-contract-call-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:08:13.613Z",
+      "txHash": "ee0101fdad2b639400d38e3ff6a66d5fd1e56627793f984afb1e3c8fba80d7d3",
+      "status": "SUCCESS",
+      "ledger": 6091209
+    },
+    {
+      "file": "rpc/0088-simulateTransaction-simulate-s3-vote-s6-abstain-heavy-sgg-delegate-1.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-vote-s6-abstain-heavy-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:08:19.960Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0090-getTransaction-final-s3-vote-s6-abstain-heavy-sgg-delegate-1.json",
+      "method": "getTransaction",
+      "note": "final-s3-vote-s6-abstain-heavy-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:08:24.784Z",
+      "txHash": "387606c824bd156cee62559bbf03bc705ae070829f7c1f3646a4b975ee438915",
+      "status": "SUCCESS",
+      "ledger": 6091211
+    },
+    {
+      "file": "rpc/0091-simulateTransaction-simulate-s3-vote-s6-abstain-heavy-sgg-delegate-2.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-vote-s6-abstain-heavy-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:08:29.076Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0093-getTransaction-final-s3-vote-s6-abstain-heavy-sgg-delegate-2.json",
+      "method": "getTransaction",
+      "note": "final-s3-vote-s6-abstain-heavy-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:08:33.906Z",
+      "txHash": "7bc48c1ab1acd8e23c9d4e3ca83e33a25380dc848b4c0ac6c53f06a432712a08",
+      "status": "SUCCESS",
+      "ledger": 6091213
+    },
+    {
+      "file": "rpc/0094-simulateTransaction-simulate-s3-vote-s6-abstain-heavy-sgg-delegate-3.json",
+      "method": "simulateTransaction",
+      "note": "simulate-s3-vote-s6-abstain-heavy-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:08:40.238Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0096-getTransaction-final-s3-vote-s6-abstain-heavy-sgg-delegate-3.json",
+      "method": "getTransaction",
+      "note": "final-s3-vote-s6-abstain-heavy-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:08:45.061Z",
+      "txHash": "53406f3c777e4002e54273d0f296e5a03a50f1fd6f821475881bce58d263d8d0",
+      "status": "SUCCESS",
+      "ledger": 6091215
+    },
+    {
+      "file": "rpc/0097-simulateTransaction-read-s3-get_proposal-s1-transfer-executed.json",
+      "method": "simulateTransaction",
+      "note": "read-s3-get_proposal-s1-transfer-executed",
+      "capturedAtUtc": "2026-12-05T14:08:49.352Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0098-simulateTransaction-read-s3-get_proposal_votes-s1-transfer-executed.json",
+      "method": "simulateTransaction",
+      "note": "read-s3-get_proposal_votes-s1-transfer-executed",
+      "capturedAtUtc": "2026-12-05T14:08:49.476Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0099-simulateTransaction-read-s3-get_proposal-s2-contract-upgrade.json",
+      "method": "simulateTransaction",
+      "note": "read-s3-get_proposal-s2-contract-upgrade",
+      "capturedAtUtc": "2026-12-05T14:08:49.603Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0100-simulateTransaction-read-s3-get_proposal_votes-s2-contract-upgrade.json",
+      "method": "simulateTransaction",
+      "note": "read-s3-get_proposal_votes-s2-contract-upgrade",
+      "capturedAtUtc": "2026-12-05T14:08:49.732Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0101-simulateTransaction-read-s3-get_proposal-s3-admin-change.json",
+      "method": "simulateTransaction",
+      "note": "read-s3-get_proposal-s3-admin-change",
+      "capturedAtUtc": "2026-12-05T14:08:49.862Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0102-simulateTransaction-read-s3-get_proposal_votes-s3-admin-change.json",
+      "method": "simulateTransaction",
+      "note": "read-s3-get_proposal_votes-s3-admin-change",
+      "capturedAtUtc": "2026-12-05T14:08:49.987Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0103-simulateTransaction-read-s3-get_proposal-s4-unknown-contract-call.json",
+      "method": "simulateTransaction",
+      "note": "read-s3-get_proposal-s4-unknown-contract-call",
+      "capturedAtUtc": "2026-12-05T14:08:50.123Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0104-simulateTransaction-read-s3-get_proposal_votes-s4-unknown-contract-call.json",
+      "method": "simulateTransaction",
+      "note": "read-s3-get_proposal_votes-s4-unknown-contract-call",
+      "capturedAtUtc": "2026-12-05T14:08:50.252Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0105-simulateTransaction-read-s3-get_proposal-s5-failing-quorum.json",
+      "method": "simulateTransaction",
+      "note": "read-s3-get_proposal-s5-failing-quorum",
+      "capturedAtUtc": "2026-12-05T14:08:50.380Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0106-simulateTransaction-read-s3-get_proposal_votes-s5-failing-quorum.json",
+      "method": "simulateTransaction",
+      "note": "read-s3-get_proposal_votes-s5-failing-quorum",
+      "capturedAtUtc": "2026-12-05T14:08:50.508Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0107-simulateTransaction-read-s3-get_proposal-s6-abstain-heavy.json",
+      "method": "simulateTransaction",
+      "note": "read-s3-get_proposal-s6-abstain-heavy",
+      "capturedAtUtc": "2026-12-05T14:08:50.636Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0108-simulateTransaction-read-s3-get_proposal_votes-s6-abstain-heavy.json",
+      "method": "simulateTransaction",
+      "note": "read-s3-get_proposal_votes-s6-abstain-heavy",
+      "capturedAtUtc": "2026-12-05T14:08:50.768Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0109-simulateTransaction-simulate-oz-mint-sgg-deployer.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-mint-sgg-deployer",
+      "capturedAtUtc": "2026-12-05T14:08:50.898Z",
+      "eventCount": 3
+    },
+    {
+      "file": "rpc/0111-getTransaction-final-oz-mint-sgg-deployer.json",
+      "method": "getTransaction",
+      "note": "final-oz-mint-sgg-deployer",
+      "capturedAtUtc": "2026-12-05T14:08:54.165Z",
+      "txHash": "3b55ae215722b21f59adec1460633ae49c44836556823d7c4c858435511e3185",
+      "status": "SUCCESS",
+      "ledger": 6091217
+    },
+    {
+      "file": "rpc/0112-simulateTransaction-simulate-oz-mint-sgg-delegate-1.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-mint-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:09:00.506Z",
+      "eventCount": 3
+    },
+    {
+      "file": "rpc/0114-getTransaction-final-oz-mint-sgg-delegate-1.json",
+      "method": "getTransaction",
+      "note": "final-oz-mint-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:09:03.778Z",
+      "txHash": "1ecd53b51ae4b9ea99ccb93ca96f243c1065a898fb7fc81caeed34bd0340ac85",
+      "status": "SUCCESS",
+      "ledger": 6091219
+    },
+    {
+      "file": "rpc/0115-simulateTransaction-simulate-oz-mint-sgg-delegate-2.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-mint-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:09:10.122Z",
+      "eventCount": 3
+    },
+    {
+      "file": "rpc/0117-getTransaction-final-oz-mint-sgg-delegate-2.json",
+      "method": "getTransaction",
+      "note": "final-oz-mint-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:09:14.947Z",
+      "txHash": "45500049cbb106a0417a557a2d57682a8406882464c65df2447737866c30b129",
+      "status": "SUCCESS",
+      "ledger": 6091221
+    },
+    {
+      "file": "rpc/0118-simulateTransaction-simulate-oz-mint-sgg-delegate-3.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-mint-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:09:19.235Z",
+      "eventCount": 3
+    },
+    {
+      "file": "rpc/0120-getTransaction-final-oz-mint-sgg-delegate-3.json",
+      "method": "getTransaction",
+      "note": "final-oz-mint-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:09:24.058Z",
+      "txHash": "9f72d9d786c87af9aa08f7b8138e3c00aa8d68a0b6dcaa6b0ee35344c56170c2",
+      "status": "SUCCESS",
+      "ledger": 6091223
+    },
+    {
+      "file": "rpc/0121-simulateTransaction-simulate-oz-mint-sgg-delegate-4.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-mint-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:09:30.392Z",
+      "eventCount": 3
+    },
+    {
+      "file": "rpc/0123-getTransaction-final-oz-mint-sgg-delegate-4.json",
+      "method": "getTransaction",
+      "note": "final-oz-mint-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:09:33.684Z",
+      "txHash": "2f82e12496c0cac438558675761c2befc631c6db106e0c8cdc2a9cd721f82eec",
+      "status": "SUCCESS",
+      "ledger": 6091225
+    },
+    {
+      "file": "rpc/0124-simulateTransaction-simulate-oz-mint-sgg-delegate-5.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-mint-sgg-delegate-5",
+      "capturedAtUtc": "2026-12-05T14:09:40.023Z",
+      "eventCount": 3
+    },
+    {
+      "file": "rpc/0126-getTransaction-final-oz-mint-sgg-delegate-5.json",
+      "method": "getTransaction",
+      "note": "final-oz-mint-sgg-delegate-5",
+      "capturedAtUtc": "2026-12-05T14:09:44.847Z",
+      "txHash": "10bee6789dd86277e5ee3e01b7a1898dc03906c93526ddc1a50de2bd22bf6854",
+      "status": "SUCCESS",
+      "ledger": 6091227
+    },
+    {
+      "file": "rpc/0127-simulateTransaction-simulate-oz-mint-sgg-governor-treasury.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-mint-sgg-governor-treasury",
+      "capturedAtUtc": "2026-12-05T14:09:49.130Z",
+      "eventCount": 3
+    },
+    {
+      "file": "rpc/0129-getTransaction-final-oz-mint-sgg-governor-treasury.json",
+      "method": "getTransaction",
+      "note": "final-oz-mint-sgg-governor-treasury",
+      "capturedAtUtc": "2026-12-05T14:09:53.951Z",
+      "txHash": "017c4283a294893bc9de3143d372eedb5e7f6cd12faa5931adcac662346ed627",
+      "status": "SUCCESS",
+      "ledger": 6091229
+    },
+    {
+      "file": "rpc/0130-simulateTransaction-simulate-oz-selfdelegate-sgg-deployer.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-selfdelegate-sgg-deployer",
+      "capturedAtUtc": "2026-12-05T14:10:00.283Z",
+      "eventCount": 4
+    },
+    {
+      "file": "rpc/0132-getTransaction-final-oz-selfdelegate-sgg-deployer.json",
+      "method": "getTransaction",
+      "note": "final-oz-selfdelegate-sgg-deployer",
+      "capturedAtUtc": "2026-12-05T14:10:05.102Z",
+      "txHash": "d484e1e54bcc54a8a0d51c45afcd1b2ee0e8bed8cd766fb45f3daed74b4e2102",
+      "status": "SUCCESS",
+      "ledger": 6091231
+    },
+    {
+      "file": "rpc/0133-simulateTransaction-simulate-oz-selfdelegate-sgg-delegate-1.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-selfdelegate-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:10:09.384Z",
+      "eventCount": 4
+    },
+    {
+      "file": "rpc/0135-getTransaction-final-oz-selfdelegate-sgg-delegate-1.json",
+      "method": "getTransaction",
+      "note": "final-oz-selfdelegate-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:10:14.205Z",
+      "txHash": "0b05ebd396ebee037e122964b23048bbfa68f72766233cbcd05e3fca5500fc38",
+      "status": "SUCCESS",
+      "ledger": 6091233
+    },
+    {
+      "file": "rpc/0136-simulateTransaction-simulate-oz-selfdelegate-sgg-delegate-2.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-selfdelegate-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:10:20.552Z",
+      "eventCount": 4
+    },
+    {
+      "file": "rpc/0138-getTransaction-final-oz-selfdelegate-sgg-delegate-2.json",
+      "method": "getTransaction",
+      "note": "final-oz-selfdelegate-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:10:23.824Z",
+      "txHash": "b742cd7d74b280512cf114878fe4f279217a3aabb91000e7f95ec5fe37b63413",
+      "status": "SUCCESS",
+      "ledger": 6091235
+    },
+    {
+      "file": "rpc/0139-simulateTransaction-simulate-oz-selfdelegate-sgg-delegate-3.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-selfdelegate-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:10:30.177Z",
+      "eventCount": 4
+    },
+    {
+      "file": "rpc/0141-getTransaction-final-oz-selfdelegate-sgg-delegate-3.json",
+      "method": "getTransaction",
+      "note": "final-oz-selfdelegate-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:10:35.003Z",
+      "txHash": "a1fffded6f1be0a99f87f5be54e59fa27b9a0fef77ae678a15befda44870fd7f",
+      "status": "SUCCESS",
+      "ledger": 6091237
+    },
+    {
+      "file": "rpc/0142-simulateTransaction-simulate-oz-selfdelegate-sgg-delegate-4.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-selfdelegate-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:10:39.275Z",
+      "eventCount": 4
+    },
+    {
+      "file": "rpc/0144-getTransaction-final-oz-selfdelegate-sgg-delegate-4.json",
+      "method": "getTransaction",
+      "note": "final-oz-selfdelegate-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:10:44.098Z",
+      "txHash": "5fd752effefefe5827c5565b09ef17c367be99d2a29a27fd47644e3b84d37d1c",
+      "status": "SUCCESS",
+      "ledger": 6091239
+    },
+    {
+      "file": "rpc/0145-simulateTransaction-simulate-oz-selfdelegate-sgg-delegate-5.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-selfdelegate-sgg-delegate-5",
+      "capturedAtUtc": "2026-12-05T14:10:50.426Z",
+      "eventCount": 4
+    },
+    {
+      "file": "rpc/0147-getTransaction-final-oz-selfdelegate-sgg-delegate-5.json",
+      "method": "getTransaction",
+      "note": "final-oz-selfdelegate-sgg-delegate-5",
+      "capturedAtUtc": "2026-12-05T14:10:53.703Z",
+      "txHash": "a6cc04b4f846cabbfe49b876ad0b3ea631143133597b03be941ac0bda9f58eaa",
+      "status": "SUCCESS",
+      "ledger": 6091241
+    },
+    {
+      "file": "rpc/0148-simulateTransaction-simulate-oz-propose-o1-transfer-executed.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-propose-o1-transfer-executed",
+      "capturedAtUtc": "2026-12-05T14:11:00.048Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0150-getTransaction-final-oz-propose-o1-transfer-executed.json",
+      "method": "getTransaction",
+      "note": "final-oz-propose-o1-transfer-executed",
+      "capturedAtUtc": "2026-12-05T14:11:04.876Z",
+      "txHash": "3e4c121542f1b49e785ce15767bc1835ab36372e97349f0d347b0d766998ac7e",
+      "status": "SUCCESS",
+      "ledger": 6091243
+    },
+    {
+      "file": "rpc/0151-simulateTransaction-simulate-oz-propose-o2-contract-upgrade.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-propose-o2-contract-upgrade",
+      "capturedAtUtc": "2026-12-05T14:11:09.168Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0153-getTransaction-final-oz-propose-o2-contract-upgrade.json",
+      "method": "getTransaction",
+      "note": "final-oz-propose-o2-contract-upgrade",
+      "capturedAtUtc": "2026-12-05T14:11:13.990Z",
+      "txHash": "34d4fb3aec29bdb5cd7abe7795a4f9d4dd9ef43169fc848a9154aef7f050714c",
+      "status": "SUCCESS",
+      "ledger": 6091245
+    },
+    {
+      "file": "rpc/0154-simulateTransaction-simulate-oz-propose-o3-admin-change.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-propose-o3-admin-change",
+      "capturedAtUtc": "2026-12-05T14:11:20.322Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0156-getTransaction-final-oz-propose-o3-admin-change.json",
+      "method": "getTransaction",
+      "note": "final-oz-propose-o3-admin-change",
+      "capturedAtUtc": "2026-12-05T14:11:23.593Z",
+      "txHash": "f02ec656f7bd2410c8c9e48c4fb13f29e3c41d515f838414827477325c50bf63",
+      "status": "SUCCESS",
+      "ledger": 6091247
+    },
+    {
+      "file": "rpc/0157-simulateTransaction-simulate-oz-propose-o4-unknown-contract-call.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-propose-o4-unknown-contract-call",
+      "capturedAtUtc": "2026-12-05T14:11:29.938Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0159-getTransaction-final-oz-propose-o4-unknown-contract-call.json",
+      "method": "getTransaction",
+      "note": "final-oz-propose-o4-unknown-contract-call",
+      "capturedAtUtc": "2026-12-05T14:11:34.766Z",
+      "txHash": "d8fca44b04ad4a7cc66fc78fb4196585e37491efe8874dfb6e172a79984bd425",
+      "status": "SUCCESS",
+      "ledger": 6091249
+    },
+    {
+      "file": "rpc/0160-simulateTransaction-simulate-oz-propose-o5-failing-quorum.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-propose-o5-failing-quorum",
+      "capturedAtUtc": "2026-12-05T14:11:39.055Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0162-getTransaction-final-oz-propose-o5-failing-quorum.json",
+      "method": "getTransaction",
+      "note": "final-oz-propose-o5-failing-quorum",
+      "capturedAtUtc": "2026-12-05T14:11:43.876Z",
+      "txHash": "fd2dadb4d86994ede7e8b1831fd9f08d5d76c2c4186ba407d0489bba353caee6",
+      "status": "SUCCESS",
+      "ledger": 6091251
+    },
+    {
+      "file": "rpc/0163-simulateTransaction-simulate-oz-propose-o6-abstain-heavy.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-propose-o6-abstain-heavy",
+      "capturedAtUtc": "2026-12-05T14:11:50.214Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0165-getTransaction-final-oz-propose-o6-abstain-heavy.json",
+      "method": "getTransaction",
+      "note": "final-oz-propose-o6-abstain-heavy",
+      "capturedAtUtc": "2026-12-05T14:11:55.033Z",
+      "txHash": "35fbda4173fd8ef33a9f9ded23b9ef1ec55eccdfd5c29c19a3f3447ef5c1769b",
+      "status": "SUCCESS",
+      "ledger": 6091253
+    },
+    {
+      "file": "rpc/0166-simulateTransaction-simulate-oz-delegate-sgg-delegate-4.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-delegate-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:11:59.327Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0168-getTransaction-final-oz-delegate-sgg-delegate-4.json",
+      "method": "getTransaction",
+      "note": "final-oz-delegate-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:12:04.152Z",
+      "txHash": "a742480fbacf882b552424b44fa5de4cdfb7335054d6daa6db866033b6361f8d",
+      "status": "SUCCESS",
+      "ledger": 6091255
+    },
+    {
+      "file": "rpc/0169-simulateTransaction-simulate-oz-delegate-sgg-delegate-5.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-delegate-sgg-delegate-5",
+      "capturedAtUtc": "2026-12-05T14:12:10.483Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0171-getTransaction-final-oz-delegate-sgg-delegate-5.json",
+      "method": "getTransaction",
+      "note": "final-oz-delegate-sgg-delegate-5",
+      "capturedAtUtc": "2026-12-05T14:12:13.761Z",
+      "txHash": "38f48b0c56686452fea0423a272ca6dd70de28079b202a97bf2c4a15967766d9",
+      "status": "SUCCESS",
+      "ledger": 6091257
+    },
+    {
+      "file": "rpc/0172-simulateTransaction-simulate-oz-vote-o1-transfer-executed-sgg-delegate-1.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-vote-o1-transfer-executed-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:12:20.098Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0174-getTransaction-final-oz-vote-o1-transfer-executed-sgg-delegate-1.json",
+      "method": "getTransaction",
+      "note": "final-oz-vote-o1-transfer-executed-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:12:24.929Z",
+      "txHash": "d29fc8b35ddef1c70c2ed533f94c4cab4733805db2f2c9582631838c57112c6e",
+      "status": "SUCCESS",
+      "ledger": 6091259
+    },
+    {
+      "file": "rpc/0175-simulateTransaction-simulate-oz-vote-o1-transfer-executed-sgg-delegate-2.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-vote-o1-transfer-executed-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:12:29.216Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0177-getTransaction-final-oz-vote-o1-transfer-executed-sgg-delegate-2.json",
+      "method": "getTransaction",
+      "note": "final-oz-vote-o1-transfer-executed-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:12:34.038Z",
+      "txHash": "dd00237ee839d9ae2c1f8c6256eec455f2d3609ddb15e7e2a9d6c7b9ad5886ef",
+      "status": "SUCCESS",
+      "ledger": 6091261
+    },
+    {
+      "file": "rpc/0178-simulateTransaction-simulate-oz-vote-o1-transfer-executed-sgg-delegate-3.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-vote-o1-transfer-executed-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:12:40.379Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0180-getTransaction-final-oz-vote-o1-transfer-executed-sgg-delegate-3.json",
+      "method": "getTransaction",
+      "note": "final-oz-vote-o1-transfer-executed-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:12:43.668Z",
+      "txHash": "cea81466446325c0c157e0753993ecb0f0cc5f9e492afe73c7be1617d1ec3161",
+      "status": "SUCCESS",
+      "ledger": 6091263
+    },
+    {
+      "file": "rpc/0181-simulateTransaction-simulate-oz-vote-o1-transfer-executed-sgg-delegate-4.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-vote-o1-transfer-executed-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:12:50.015Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0183-getTransaction-final-oz-vote-o1-transfer-executed-sgg-delegate-4.json",
+      "method": "getTransaction",
+      "note": "final-oz-vote-o1-transfer-executed-sgg-delegate-4",
+      "capturedAtUtc": "2026-12-05T14:12:54.849Z",
+      "txHash": "518a43ec4da89c3507eee49d2ee94753f376b0450491160f7176ac973cfde5af",
+      "status": "SUCCESS",
+      "ledger": 6091265
+    },
+    {
+      "file": "rpc/0184-simulateTransaction-simulate-oz-vote-o2-contract-upgrade-sgg-delegate-1.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-vote-o2-contract-upgrade-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:12:59.141Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0186-getTransaction-final-oz-vote-o2-contract-upgrade-sgg-delegate-1.json",
+      "method": "getTransaction",
+      "note": "final-oz-vote-o2-contract-upgrade-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:13:03.971Z",
+      "txHash": "42943dada2f075ab0da602e99904a182ccdf05840dd0e38b1ffc2cee78923c2b",
+      "status": "SUCCESS",
+      "ledger": 6091267
+    },
+    {
+      "file": "rpc/0187-simulateTransaction-simulate-oz-vote-o3-admin-change-sgg-delegate-2.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-vote-o3-admin-change-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:13:10.308Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0189-getTransaction-final-oz-vote-o3-admin-change-sgg-delegate-2.json",
+      "method": "getTransaction",
+      "note": "final-oz-vote-o3-admin-change-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:13:15.131Z",
+      "txHash": "9fe1cf24e243c4b16019376be11beed8e74f234950d06ab9d6da42318f58c3bb",
+      "status": "SUCCESS",
+      "ledger": 6091269
+    },
+    {
+      "file": "rpc/0190-simulateTransaction-simulate-oz-vote-o3-admin-change-sgg-delegate-3.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-vote-o3-admin-change-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:13:19.429Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0192-getTransaction-final-oz-vote-o3-admin-change-sgg-delegate-3.json",
+      "method": "getTransaction",
+      "note": "final-oz-vote-o3-admin-change-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:13:24.249Z",
+      "txHash": "84fc7cbe33a9f7942e605202fad95426eb9d5c726440df363370a6e6ddfe7e2c",
+      "status": "SUCCESS",
+      "ledger": 6091271
+    },
+    {
+      "file": "rpc/0193-simulateTransaction-simulate-oz-vote-o4-unknown-contract-call-sgg-delegate-3.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-vote-o4-unknown-contract-call-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:13:30.596Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0195-getTransaction-final-oz-vote-o4-unknown-contract-call-sgg-delegate-3.json",
+      "method": "getTransaction",
+      "note": "final-oz-vote-o4-unknown-contract-call-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:13:33.872Z",
+      "txHash": "f371b62721a422ee546fe166cd0af6c463f1f05e570a5998b22a580dd32682d2",
+      "status": "SUCCESS",
+      "ledger": 6091273
+    },
+    {
+      "file": "rpc/0196-simulateTransaction-simulate-oz-vote-o6-abstain-heavy-sgg-delegate-1.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-vote-o6-abstain-heavy-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:13:40.213Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0198-getTransaction-final-oz-vote-o6-abstain-heavy-sgg-delegate-1.json",
+      "method": "getTransaction",
+      "note": "final-oz-vote-o6-abstain-heavy-sgg-delegate-1",
+      "capturedAtUtc": "2026-12-05T14:13:45.065Z",
+      "txHash": "1da1284779dd85ecb1a6e22d34d29f487422f993cfb9d033c280b095ad0e0e19",
+      "status": "SUCCESS",
+      "ledger": 6091275
+    },
+    {
+      "file": "rpc/0199-simulateTransaction-simulate-oz-vote-o6-abstain-heavy-sgg-delegate-2.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-vote-o6-abstain-heavy-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:13:49.365Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0201-getTransaction-final-oz-vote-o6-abstain-heavy-sgg-delegate-2.json",
+      "method": "getTransaction",
+      "note": "final-oz-vote-o6-abstain-heavy-sgg-delegate-2",
+      "capturedAtUtc": "2026-12-05T14:13:54.188Z",
+      "txHash": "61e91a0de8aa5dd39b424244e91fd4e7b8a38c35e607089b90fdab6f4555b15d",
+      "status": "SUCCESS",
+      "ledger": 6091277
+    },
+    {
+      "file": "rpc/0202-simulateTransaction-simulate-oz-vote-o6-abstain-heavy-sgg-delegate-3.json",
+      "method": "simulateTransaction",
+      "note": "simulate-oz-vote-o6-abstain-heavy-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:14:00.530Z",
+      "eventCount": 5
+    },
+    {
+      "file": "rpc/0204-getTransaction-final-oz-vote-o6-abstain-heavy-sgg-delegate-3.json",
+      "method": "getTransaction",
+      "note": "final-oz-vote-o6-abstain-heavy-sgg-delegate-3",
+      "capturedAtUtc": "2026-12-05T14:14:03.804Z",
+      "txHash": "512c2d1029398cced029d933dfe9b02b045576e69a27427fdff332a311897f18",
+      "status": "SUCCESS",
+      "ledger": 6091279
+    },
+    {
+      "file": "rpc/0205-simulateTransaction-read-oz-proposal_state-o1-transfer-executed.json",
+      "method": "simulateTransaction",
+      "note": "read-oz-proposal_state-o1-transfer-executed",
+      "capturedAtUtc": "2026-12-05T14:14:10.132Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0206-simulateTransaction-read-oz-proposal_state-o2-contract-upgrade.json",
+      "method": "simulateTransaction",
+      "note": "read-oz-proposal_state-o2-contract-upgrade",
+      "capturedAtUtc": "2026-12-05T14:14:10.260Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0207-simulateTransaction-read-oz-proposal_state-o3-admin-change.json",
+      "method": "simulateTransaction",
+      "note": "read-oz-proposal_state-o3-admin-change",
+      "capturedAtUtc": "2026-12-05T14:14:10.390Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0208-simulateTransaction-read-oz-proposal_state-o4-unknown-contract-call.json",
+      "method": "simulateTransaction",
+      "note": "read-oz-proposal_state-o4-unknown-contract-call",
+      "capturedAtUtc": "2026-12-05T14:14:10.519Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0209-simulateTransaction-read-oz-proposal_state-o5-failing-quorum.json",
+      "method": "simulateTransaction",
+      "note": "read-oz-proposal_state-o5-failing-quorum",
+      "capturedAtUtc": "2026-12-05T14:14:10.653Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0210-simulateTransaction-read-oz-proposal_state-o6-abstain-heavy.json",
+      "method": "simulateTransaction",
+      "note": "read-oz-proposal_state-o6-abstain-heavy",
+      "capturedAtUtc": "2026-12-05T14:14:10.783Z",
+      "eventCount": 2
+    },
+    {
+      "file": "rpc/0211-getHealth-events-health.json",
+      "method": "getHealth",
+      "note": "events-health",
+      "capturedAtUtc": "2026-12-05T14:14:11.324Z",
+      "latestLedger": 6091280,
+      "ledgerRetentionWindow": 120960
+    },
+    {
+      "file": "rpc/0212-getEvents-events-script3Votes-6091152-p1.json",
+      "method": "getEvents",
+      "note": "events-script3Votes-6091152-p1",
+      "capturedAtUtc": "2026-12-05T14:14:11.379Z",
+      "eventCount": 20
+    },
+    {
+      "file": "rpc/0213-getEvents-events-script3Votes-6091152-p2.json",
+      "method": "getEvents",
+      "note": "events-script3Votes-6091152-p2",
+      "capturedAtUtc": "2026-12-05T14:14:11.430Z",
+      "eventCount": 0
+    },
+    {
+      "file": "rpc/0214-getEvents-events-script3Governor-6091153-p1.json",
+      "method": "getEvents",
+      "note": "events-script3Governor-6091153-p1",
+      "capturedAtUtc": "2026-12-05T14:14:11.483Z",
+      "eventCount": 17
+    },
+    {
+      "file": "rpc/0215-getEvents-events-script3Governor-6091153-p2.json",
+      "method": "getEvents",
+      "note": "events-script3Governor-6091153-p2",
+      "capturedAtUtc": "2026-12-05T14:14:11.536Z",
+      "eventCount": 0
+    },
+    {
+      "file": "rpc/0216-getEvents-events-script3MockSubcall-6091154-p1.json",
+      "method": "getEvents",
+      "note": "events-script3MockSubcall-6091154-p1",
+      "capturedAtUtc": "2026-12-05T14:14:11.586Z",
+      "eventCount": 0
+    },
+    {
+      "file": "rpc/0217-getEvents-events-ozToken-6091155-p1.json",
+      "method": "getEvents",
+      "note": "events-ozToken-6091155-p1",
+      "capturedAtUtc": "2026-12-05T14:14:11.640Z",
+      "eventCount": 25
+    },
+    {
+      "file": "rpc/0218-getEvents-events-ozToken-6091155-p2.json",
+      "method": "getEvents",
+      "note": "events-ozToken-6091155-p2",
+      "capturedAtUtc": "2026-12-05T14:14:11.698Z",
+      "eventCount": 0
+    },
+    {
+      "file": "rpc/0219-getEvents-events-ozGovernor-6091156-p1.json",
+      "method": "getEvents",
+      "note": "events-ozGovernor-6091156-p1",
+      "capturedAtUtc": "2026-12-05T14:14:11.751Z",
+      "eventCount": 18
+    },
+    {
+      "file": "rpc/0220-getEvents-events-ozGovernor-6091156-p2.json",
+      "method": "getEvents",
+      "note": "events-ozGovernor-6091156-p2",
+      "capturedAtUtc": "2026-12-05T14:14:11.800Z",
+      "eventCount": 0
+    },
+    {
+      "file": "rpc/0221-getEvents-events-ozUpgradeableV1-6091157-p1.json",
+      "method": "getEvents",
+      "note": "events-ozUpgradeableV1-6091157-p1",
+      "capturedAtUtc": "2026-12-05T14:14:11.849Z",
+      "eventCount": 0
+    },
+    {
+      "file": "rpc/0222-getEvents-events-ozMockSubcall-6091158-p1.json",
+      "method": "getEvents",
+      "note": "events-ozMockSubcall-6091158-p1",
+      "capturedAtUtc": "2026-12-05T14:14:11.899Z",
+      "eventCount": 0
+    }
+  ]
+}
