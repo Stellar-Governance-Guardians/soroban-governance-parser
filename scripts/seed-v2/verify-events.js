@@ -80,11 +80,15 @@ function main() {
   }
   check(events.length > 0, 'getEvents returned zero events across every capture');
 
-  // 1. Every served event must come from a successful contract call.
-  const failedCalls = events.filter((e) => e.inSuccessfulContractCall !== true);
+  // 1. No served event may be marked as coming from a failed contract call.
+  //    Soroban RPC omits `inSuccessfulContractCall` when it is true (observed
+  //    2026-12-05 on testnet), so the check is on an explicit false; the report
+  //    records how many events carried the field at all.
+  const explicitlyFailed = events.filter((e) => e.inSuccessfulContractCall === false);
+  const flaggedEvents = events.filter((e) => e.inSuccessfulContractCall === true);
   check(
-    failedCalls.length === 0,
-    `${failedCalls.length} events are not inSuccessfulContractCall=true (ids: ${failedCalls
+    explicitlyFailed.length === 0,
+    `${explicitlyFailed.length} events are marked inSuccessfulContractCall=false (ids: ${explicitlyFailed
       .slice(0, 3)
       .map((e) => e.id)
       .join(', ')})`,
@@ -174,6 +178,11 @@ function main() {
       votes: voteRecs.length,
       votesBySupport: [...supports].sort(),
       eventsByContract: Object.fromEntries([...byContract.entries()].sort()),
+      inSuccessfulContractCall: {
+        fieldPresent: flaggedEvents.length,
+        fieldOmitted: events.length - flaggedEvents.length,
+        explicitFalse: explicitlyFailed.length,
+      },
     },
     requests: eventRequests,
     checks: { total: checksRun, failed: failures.length },
