@@ -1,6 +1,6 @@
 # API reference (`governance-v1`)
 
-Generated from `schemas/governance-v1.graphql` by `docs-site/scripts/gen-api.py`. Do not edit by hand; CI regenerates it and fails on any diff. SDL sha256: `cfbd85a82ee834ac14723cd5dd73ce18a5aba0313a91a0aaf6053d1a486ae275`.
+Generated from `schemas/governance-v1.graphql` by `docs-site/scripts/gen-api.py`. Do not edit by hand; CI regenerates it and fails on any diff. SDL sha256: `9331737afa37cf01277f84393d983dc5ff22762640b1a6c403046a461b30f04c`.
 
 This SDL is the shared interface contract. The indexer serves it; the dashboard validates every response field against it. Bumping it requires a `schema.lock` update in each consumer repo, and the parser's PR gate refuses non-additive changes to the v1 schema.
 
@@ -45,6 +45,57 @@ Root operations: `query: Query`.
 | `decoding` | `DecodingStatus!` |  |  |
 | `risk` | `RiskClassification!` |  |  |
 
+## `enum` ProposalState
+
+| Value | Description |
+|---|---|
+| `OPEN` |  |
+| `SUCCESSFUL` |  |
+| `DEFEATED` |  |
+| `EXPIRED` |  |
+| `EXECUTED` |  |
+| `CANCELED` |  |
+| `UNVERIFIED` | The state could not be read or decoded; never guessed from events alone. |
+
+## `enum` TallySource
+
+| Value | Description |
+|---|---|
+| `CHAIN_READ` | Read from the governor's own vote count (captured chain read, or live call). |
+| `EVENT_SUM` | Summed from verified vote events; used only when no chain read exists. |
+| `UNAVAILABLE` | No tally available. The counts are empty strings and verified is false. |
+
+## `type` ProposalTally
+
+| Field | Type | Arguments | Description |
+|---|---|---|---|
+| `against` | `String!` |  | Vote weights as decimal strings: i128 does not fit a GraphQL Int. |
+| `for` | `String!` |  |  |
+| `abstain` | `String!` |  |  |
+| `source` | `TallySource!` |  |  |
+| `verified` | `Boolean!` |  | False when the two sources disagree, or when only one unverified source exists. |
+
+## `enum` VoteSupport
+
+| Value | Description |
+|---|---|
+| `AGAINST` |  |
+| `FOR` |  |
+| `ABSTAIN` |  |
+| `UNVERIFIED` |  |
+
+## `type` Vote
+
+| Field | Type | Arguments | Description |
+|---|---|---|---|
+| `voter` | `String!` |  |  |
+| `support` | `VoteSupport!` |  |  |
+| `amount` | `String!` |  |  |
+| `ledger` | `Int!` |  |  |
+| `txHash` | `String!` |  |  |
+| `source` | `String!` |  | 'live' or 'fixture-replay' — the two are never mixed silently. |
+| `decoding` | `DecodingStatus!` |  |  |
+
 ## `type` DecodedProposal
 
 | Field | Type | Arguments | Description |
@@ -54,6 +105,57 @@ Root operations: `query: Query`.
 | `proposer` | `String` |  |  |
 | `calls` | `[DecodedCall!]!` |  |  |
 | `decoding` | `DecodingStatus!` |  |  |
+| `title` | `String` |  |  |
+| `description` | `String` |  |  |
+| `state` | `ProposalState!` |  | On-chain state; UNVERIFIED when no captured or live read exists. |
+| `createdLedger` | `Int` |  |  |
+| `voteStart` | `Int` |  |  |
+| `voteEnd` | `Int` |  |  |
+| `tally` | `ProposalTally` |  | null when no tally source is available at all. |
+| `votes` | `[Vote!]!` |  |  |
+| `riskFlags` | `[RiskClassification!]!` |  | Union of the risk rules matched by this proposal's calls, deduplicated. |
+
+## `type` ProposalSummary
+
+| Field | Type | Arguments | Description |
+|---|---|---|---|
+| `governor` | `String!` |  |  |
+| `governorContract` | `String!` |  |  |
+| `proposalId` | `String!` |  |  |
+| `title` | `String` |  |  |
+| `state` | `ProposalState!` |  |  |
+| `createdLedger` | `Int!` |  |  |
+| `decoding` | `DecodingStatus!` |  |  |
+| `tally` | `ProposalTally` |  |  |
+| `riskFlags` | `[RiskClassification!]!` |  |  |
+
+## `type` ProposalEdge
+
+| Field | Type | Arguments | Description |
+|---|---|---|---|
+| `cursor` | `String!` |  |  |
+| `node` | `ProposalSummary!` |  |  |
+
+## `type` ProposalConnection
+
+| Field | Type | Arguments | Description |
+|---|---|---|---|
+| `edges` | `[ProposalEdge!]!` |  |  |
+| `pageInfo` | `PageInfo!` |  |  |
+
+## `type` DelegateEdge
+
+| Field | Type | Arguments | Description |
+|---|---|---|---|
+| `cursor` | `String!` |  |  |
+| `node` | `DelegateMetrics!` |  |  |
+
+## `type` DelegateConnection
+
+| Field | Type | Arguments | Description |
+|---|---|---|---|
+| `edges` | `[DelegateEdge!]!` |  |  |
+| `pageInfo` | `PageInfo!` |  |  |
 
 ## `type` NormalizedEvent
 
@@ -103,6 +205,8 @@ Opaque scalar serialized as JSON.
 |---|---|---|---|
 | `events` | `EventConnection!` | `contractId`: `String`<br>`fromLedger`: `Int`<br>`toLedger`: `Int`<br>`first`: `Int` = 50<br>`after`: `String` | Governance events indexed from live testnet, oldest first. |
 | `proposal` | `DecodedProposal` | `proposalId`: `String!`<br>`governorContract`: `String!` |  |
+| `proposals` | `ProposalConnection!` | `governorContract`: `String`<br>`state`: `ProposalState`<br>`first`: `Int` = 50<br>`after`: `String` | Indexed proposals, newest first. Keyset cursor; no offset paging. |
+| `delegates` | `DelegateConnection!` | `first`: `Int` = 50<br>`after`: `String` | Delegates seen in the indexed events, ordered by address. |
 | `executionImpact` | `ExecutionImpact!` | `proposalId`: `String!`<br>`governorContract`: `String!` | Dry-run impact estimate for a proposal. Every field is labeled estimate. |
 | `delegateMetrics` | `DelegateMetrics!` | `delegate`: `String!` |  |
 | `indexerHealth` | `IndexerHealth!` |  | Indexer health: cursor position, RPC retention window, lag. Fail-loud: a stale or broken indexer surfaces here, never as an empty result set. |
@@ -183,6 +287,54 @@ type DecodedCall {
   risk: RiskClassification!
 }
 
+enum ProposalState {
+  OPEN
+  SUCCESSFUL
+  DEFEATED
+  EXPIRED
+  EXECUTED
+  CANCELED
+  """The state could not be read or decoded; never guessed from events alone."""
+  UNVERIFIED
+}
+
+enum TallySource {
+  """Read from the governor's own vote count (captured chain read, or live call)."""
+  CHAIN_READ
+  """Summed from verified vote events; used only when no chain read exists."""
+  EVENT_SUM
+  """No tally available. The counts are empty strings and verified is false."""
+  UNAVAILABLE
+}
+
+type ProposalTally {
+  """Vote weights as decimal strings: i128 does not fit a GraphQL Int."""
+  against: String!
+  for: String!
+  abstain: String!
+  source: TallySource!
+  """False when the two sources disagree, or when only one unverified source exists."""
+  verified: Boolean!
+}
+
+enum VoteSupport {
+  AGAINST
+  FOR
+  ABSTAIN
+  UNVERIFIED
+}
+
+type Vote {
+  voter: String!
+  support: VoteSupport!
+  amount: String!
+  ledger: Int!
+  txHash: String!
+  """'live' or 'fixture-replay' — the two are never mixed silently."""
+  source: String!
+  decoding: DecodingStatus!
+}
+
 type DecodedProposal {
   """Adapter id, or the literal 'unverified'. Never guessed."""
   governor: String!
@@ -190,6 +342,50 @@ type DecodedProposal {
   proposer: String
   calls: [DecodedCall!]!
   decoding: DecodingStatus!
+  title: String
+  description: String
+  """On-chain state; UNVERIFIED when no captured or live read exists."""
+  state: ProposalState!
+  createdLedger: Int
+  voteStart: Int
+  voteEnd: Int
+  """null when no tally source is available at all."""
+  tally: ProposalTally
+  votes: [Vote!]!
+  """Union of the risk rules matched by this proposal's calls, deduplicated."""
+  riskFlags: [RiskClassification!]!
+}
+
+type ProposalSummary {
+  governor: String!
+  governorContract: String!
+  proposalId: String!
+  title: String
+  state: ProposalState!
+  createdLedger: Int!
+  decoding: DecodingStatus!
+  tally: ProposalTally
+  riskFlags: [RiskClassification!]!
+}
+
+type ProposalEdge {
+  cursor: String!
+  node: ProposalSummary!
+}
+
+type ProposalConnection {
+  edges: [ProposalEdge!]!
+  pageInfo: PageInfo!
+}
+
+type DelegateEdge {
+  cursor: String!
+  node: DelegateMetrics!
+}
+
+type DelegateConnection {
+  edges: [DelegateEdge!]!
+  pageInfo: PageInfo!
 }
 
 type NormalizedEvent {
@@ -242,6 +438,17 @@ type Query {
   ): EventConnection!
 
   proposal(proposalId: String!, governorContract: String!): DecodedProposal
+
+  """Indexed proposals, newest first. Keyset cursor; no offset paging."""
+  proposals(
+    governorContract: String
+    state: ProposalState
+    first: Int = 50
+    after: String
+  ): ProposalConnection!
+
+  """Delegates seen in the indexed events, ordered by address."""
+  delegates(first: Int = 50, after: String): DelegateConnection!
 
   """Dry-run impact estimate for a proposal. Every field is labeled estimate."""
   executionImpact(proposalId: String!, governorContract: String!): ExecutionImpact!
