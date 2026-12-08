@@ -155,13 +155,20 @@ fn read_served(dir: &Path, fixtures: &[Value]) -> Served {
     served
 }
 
+/// What the independent XDR decode of the transaction metas found.
+struct Meta {
+    by_tx: BTreeMap<String, BTreeSet<String>>,
+    contracts: BTreeSet<String>,
+    total: usize,
+    out_of_filter: usize,
+}
+
 /// Decode every captured transaction's meta independently of the RPC event stream.
-fn read_meta(
-    dir: &Path,
-    fixtures: &[Value],
-    served: &Served,
-) -> BTreeMap<String, BTreeSet<String>> {
+fn read_meta(dir: &Path, fixtures: &[Value], served: &Served) -> Meta {
     let mut from_meta: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    let mut meta_contracts: BTreeSet<String> = BTreeSet::new();
+    let mut meta_total = 0usize;
+    let mut out_of_filter = 0usize;
     let mut decoded_txs = 0usize;
     for f in fixtures {
         if f["method"] != "getTransaction" {
@@ -185,15 +192,18 @@ fn read_meta(
             });
         let meta = TransactionMeta::from_xdr_base64(meta_b64, Limits::none())
             .unwrap_or_else(|e| panic!("{file}: meta of {tx_hash} is not XDR: {e}"));
-        let set = from_meta.entry(tx_hash.to_owned()).or_default();
+        let entry = from_meta.entry(tx_hash.to_owned()).or_default();
         for event in meta_events(&meta) {
             let Some((contract, topics, data)) = event_parts(event) else {
                 continue; // no contract id: not a governance contract event
             };
+            meta_total += 1;
+            meta_contracts.insert(contract.clone());
             if !served.contracts.contains(&contract) {
-                continue; // emitted by a contract outside this capture's filter
+                out_of_filter += 1; // emitted by a contract outside this capture's filter
+                continue;
             }
-            set.insert(key(tx_hash, &contract, &topics, &data));
+            entry.insert(key(tx_hash, &contract, &topics, &data));
         }
     }
     assert_eq!(
@@ -202,7 +212,12 @@ fn read_meta(
         "decoded meta for {decoded_txs} of {} transactions referenced by getEvents",
         served.txs.len()
     );
-    from_meta
+    Meta {
+        by_tx: from_meta,
+        contracts: meta_contracts,
+        total: meta_total,
+        out_of_filter,
+    }
 }
 
 fn event_tx(key: &str) -> &str {
@@ -218,7 +233,8 @@ fn captured_get_events_match_transaction_meta_byte_for_byte() {
     let served = read_served(&dir, &fixtures);
 
     // 2. Every transaction's meta, decoded independently.
-    let from_meta = read_meta(&dir, &fixtures, &served);
+    let meta = read_meta(&dir, &fixtures, &served);
+    let from_meta = &meta.by_tx;
 
     // 3. The two sources must describe exactly the same events, in both directions.
     let missing_in_meta: Vec<&String> = served
@@ -228,9 +244,14 @@ fn captured_get_events_match_transaction_meta_byte_for_byte() {
         .collect();
     assert!(
         missing_in_meta.is_empty(),
-        "{} getEvents event(s) are absent from transaction meta; first: {}",
+        "{} of {} getEvents event(s) are absent from transaction meta; first: {}\nmeta decoded {} event(s) over {} contract(s), {} outside the served contract set: {:?}",
         missing_in_meta.len(),
-        missing_in_meta[0]
+        served.count,
+        missing_in_meta[0],
+        meta.total,
+        meta.contracts.len(),
+        meta.out_of_filter,
+        meta.contracts
     );
 
     let mut meta_keys: BTreeSet<String> = BTreeSet::new();
