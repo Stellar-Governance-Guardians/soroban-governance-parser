@@ -60,7 +60,7 @@ pub fn script3_state_from_chain(
     use stellar_xdr::ReadXdr;
     let scval = ScVal::from_xdr_base64(get_proposal_xdr_base64, Limits::none())
         .map_err(|e| JsValue::from_str(&format!("input is not valid XDR base64 ScVal: {e}")))?;
-    let adapter = soroban_governance_core::adapters::script3::Script3Adapter;
+    let adapter = soroban_governance_core::adapters::script3::Script3Adapter::pinned();
     let state = adapter
         .state_from_chain(proposal_id, &scval)
         .map_err(adapter_err)?;
@@ -111,7 +111,7 @@ pub fn script3_tally_from_chain(get_proposal_votes_xdr_base64: &str) -> Result<S
     use stellar_xdr::ReadXdr;
     let scval = ScVal::from_xdr_base64(get_proposal_votes_xdr_base64, Limits::none())
         .map_err(|e| JsValue::from_str(&format!("input is not valid XDR base64 ScVal: {e}")))?;
-    let adapter = soroban_governance_core::adapters::script3::Script3Adapter;
+    let adapter = soroban_governance_core::adapters::script3::Script3Adapter::pinned();
     let tally = adapter.tally_from_chain(&scval).map_err(adapter_err)?;
     serde_json::to_string(&tally).map_err(|e| JsValue::from_str(&e.to_string()))
 }
@@ -133,7 +133,7 @@ pub fn script3_decode_proposal(
         serde_json::from_str(risk_context_json).map_err(|e| {
             JsValue::from_str(&format!("risk_context_json is not a RiskContext: {e}"))
         })?;
-    let adapter = soroban_governance_core::adapters::script3::Script3Adapter;
+    let adapter = soroban_governance_core::adapters::script3::Script3Adapter::pinned();
     let proposal = adapter
         .decode_proposal(&state, &context)
         .map_err(adapter_err)?;
@@ -201,7 +201,7 @@ fn decode_scvals_json(json: &str, label: &str) -> Result<Vec<ScVal>, JsValue> {
 pub fn identify_governor() -> String {
     // Backwards-compatible anchor id. Use `identify_adapters` for the full
     // registry; this remains the Script3 id because it was the first export.
-    Script3Adapter.name().to_owned()
+    Script3Adapter::pinned().name().to_owned()
 }
 
 /// Every governor adapter compiled into this package, as a JSON array of ids.
@@ -267,6 +267,46 @@ pub fn normalize_event(
     serde_json::to_string(&normalized).map_err(|e| JsValue::from_str(&e.to_string()))
 }
 
+/// Normalize one event with the Script3 adapter bound to `governor_contract_id`.
+///
+/// Every deployment of the same governor source is a different governor, so the
+/// contract id cannot be a build-time constant for consumers indexing a
+/// deployment other than this build's default. Returns `null` when the event is
+/// not a Script3 governor event for that contract, so a caller can keep the
+/// event unverified instead of forcing a shape onto it. Throws only when the
+/// input itself is malformed.
+#[wasm_bindgen(js_name = normalize_event_for_contract)]
+#[allow(clippy::needless_pass_by_value)]
+pub fn normalize_event_for_contract(
+    governor_contract_id: &str,
+    contract_id: &str,
+    ledger: u32,
+    tx_hash: &str,
+    topics_json: &str,
+    value_b64: &str,
+) -> Result<Option<String>, JsValue> {
+    let topics = decode_scvals_json(topics_json, "topics")?;
+    let value = ScVal::from_xdr_base64(value_b64, Limits::none())
+        .map_err(|e| JsValue::from_str(&format!("value is not valid ScVal XDR: {e}")))?;
+    let event = RawEvent {
+        contract_id,
+        ledger,
+        tx_hash,
+        topics: &topics,
+        value: &value,
+    };
+    let adapter = Script3Adapter::for_contract(governor_contract_id.to_owned());
+    if !adapter.matches_event(&event) {
+        return Ok(None);
+    }
+    let normalized = adapter
+        .normalize_event(&event)
+        .map_err(|e| JsValue::from_str(&format!("event normalization failed: {e}")))?;
+    serde_json::to_string(&normalized)
+        .map(Some)
+        .map_err(|e| JsValue::from_str(&e.to_string()))
+}
+
 #[wasm_bindgen(js_name = decode_call)]
 #[allow(clippy::needless_pass_by_value)]
 pub fn decode_call(
@@ -286,7 +326,7 @@ pub fn decode_call(
         function_name,
         args: &args,
     };
-    let decoded = Script3Adapter
+    let decoded = Script3Adapter::pinned()
         .decode_call(&call, spec.as_ref())
         .map_err(|e| JsValue::from_str(&format!("call decoding failed: {e}")))?;
     serde_json::to_string(&decoded).map_err(|e| JsValue::from_str(&e.to_string()))

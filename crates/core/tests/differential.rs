@@ -224,7 +224,7 @@ fn expectations() -> Vec<Expected> {
 }
 
 fn adapter() -> Script3Adapter {
-    Script3Adapter
+    Script3Adapter::pinned()
 }
 
 // --- the differential tests ---------------------------------------------------
