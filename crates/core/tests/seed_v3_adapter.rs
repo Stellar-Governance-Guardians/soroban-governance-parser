@@ -52,7 +52,7 @@ struct Captured {
 }
 
 impl Captured {
-    fn raw(&self, contract_id: &str) -> RawEvent<'_> {
+    fn raw<'a>(&'a self, contract_id: &'a str) -> RawEvent<'a> {
         RawEvent {
             contract_id,
             ledger: self.ledger,
