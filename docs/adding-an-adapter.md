@@ -24,16 +24,22 @@ rules projection) live in the same file.
 1. **Fail closed.** Unknown variant ⇒ a preserved `Unknown` / `Err`, never a
    plausible guess. Missing field ⇒ `Err`. Absent spec ⇒ `decoding: "unverified"`
    with positional args, never invented names.
-2. **No mock data.** The adapter is pure: it takes `RawEvent` / `RawCall` /
+2. **Bind the contract, do not assume it.** If one governor source can be
+   deployed more than once, take the contract id in the constructor and keep the
+   single-deployment id as a named default (`Script3Adapter::pinned()`); a
+   build-time constant silently turns "verified" into "verified for our one
+   testnet deployment". Whatever the adapter does not claim must stay
+   `unverified` with its raw payload.
+3. **No mock data.** The adapter is pure: it takes `RawEvent` / `RawCall` /
    `ScVal` values. It must not import `tests/fixtures` (CI enforces this).
-3. **Every shape is cited.** Transcribe each decoded structure from the pinned
+4. **Every shape is cited.** Transcribe each decoded structure from the pinned
    upstream source at the SHA in `scripts/upstream/upstream.lock.json`, and add a
    row to a `docs/adapters/<governor>.md` source-to-behavior table.
-4. **Differential test it.** Add offline tests that decode committed raw captures
+5. **Differential test it.** Add offline tests that decode committed raw captures
    and assert equality with the on-chain reads. If a read you need was not
    captured, extend the capture tooling, re-capture, and commit — do not invent
    the value.
-5. **Register the claims.** Anything the README then states about the adapter
+6. **Register the claims.** Anything the README then states about the adapter
    gets a `claims.json` entry.
 
 ## Sketch

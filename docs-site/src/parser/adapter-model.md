@@ -24,6 +24,11 @@ contextual rule projection — live in the same module.
 2. **Exact matching.** `matches_event` demands the contract id, the topic symbol
    and the exact topic arity. A superset match would decode another governor's
    events under the wrong rules.
+   The contract id is carried by the adapter, not compiled in: two deployments
+   of the same governor source are two governors, so the id is an input
+   (`Script3Adapter::for_contract`) and the wasm export
+   `normalize_event_for_contract` returns `null` for an event that belongs to
+   some other deployment.
 3. **No governor logic elsewhere.** Reimplementing proposal state, tally or
    action variants in the indexer or the dashboard duplicates the parser's
    golden tests and drifts from them. The consumers call the pinned WASM.
