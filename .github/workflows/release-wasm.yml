@@ -1,0 +1,116 @@
+name: release-wasm
+
+# Build the parser WASM package on a fresh runner and publish it as a GitHub
+# pre-release. Manual only: a release is a deliberate act, never a side effect
+# of a push. The asset is built by scripts/wasm/package-release.sh, which also
+# rewrites releases/parser-wasm.lock.json with the sha256 of the exact bytes
+# uploaded; the job prints that lock so the follow-up PR can commit it.
+#
+# Consumers pin the asset URL + sha256. A published asset is never replaced:
+# a rebuild ships a new version.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Semver to release, without the leading v (e.g. 0.1.0-alpha.3)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-wasm-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: build and publish ${{ inputs.version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          targets: wasm32-unknown-unknown,wasm32v1-none
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+
+      - name: install wasm-pack (pinned)
+        run: cargo install wasm-pack --version 0.13.1 --locked
+
+      - name: refuse to overwrite an existing tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh release view "v${{ inputs.version }}" >/dev/null 2>&1; then
+            echo "::error::release v${{ inputs.version }} already exists; publish a new version instead of replacing an asset"
+            exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/v${{ inputs.version }}" >/dev/null; then
+            echo "::error::tag v${{ inputs.version }} already exists"
+            exit 1
+          fi
+
+      - name: build the deterministic package
+        run: bash scripts/wasm/package-release.sh "${{ inputs.version }}"
+
+      - name: verify the package against the fresh lock
+        run: |
+          set -euo pipefail
+          node -e '
+            const lock = require("./releases/parser-wasm.lock.json");
+            const crypto = require("node:crypto");
+            const fs = require("node:fs");
+            const asset = `sgg-parser-wasm-${lock.version}.tgz`;
+            if (lock.version !== process.argv[1]) throw new Error(`lock version ${lock.version} != ${process.argv[1]}`);
+            const bytes = fs.readFileSync(asset);
+            const sha = crypto.createHash("sha256").update(bytes).digest("hex");
+            if (sha !== lock.sha256) throw new Error(`sha256 mismatch: built ${sha}, lock ${lock.sha256}`);
+            if (bytes.length !== lock.bytes) throw new Error(`size mismatch: built ${bytes.length}, lock ${lock.bytes}`);
+            console.log(`verified ${asset}: sha256=${sha} bytes=${bytes.length}`);
+          ' "${{ inputs.version }}"
+
+      - name: publish the pre-release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="${{ inputs.version }}"
+          ASSET="sgg-parser-wasm-${VERSION}.tgz"
+          LOCK_SHA="$(node -p 'require("./releases/parser-wasm.lock.json").sha256')"
+          SDL_SHA="$(sha256sum schemas/governance-v1.graphql | cut -d" " -f1)"
+          COMMIT="$(git rev-parse HEAD)"
+          cat > notes.md <<EOF
+          Parser WASM package ${VERSION} (\`nodejs\` and \`web\` targets in one archive).
+
+          | field | value |
+          |---|---|
+          | asset | \`${ASSET}\` |
+          | sha256 | \`${LOCK_SHA}\` |
+          | commit | \`${COMMIT}\` |
+          | governance-v1 SDL sha256 | \`${SDL_SHA}\` |
+          | toolchain | $(rustc --version) / wasm-pack 0.13.1 |
+
+          Built by the \`release-wasm\` workflow from the commit above. The asset is
+          verified byte-for-byte against \`releases/parser-wasm.lock.json\` inside the
+          job before upload; that lock is committed by a follow-up PR.
+          EOF
+          gh release create "v${VERSION}" "${ASSET}" \
+            --prerelease \
+            --title "v${VERSION}" \
+            --target "${COMMIT}" \
+            --notes-file notes.md
+
+      - name: job summary
+        run: |
+          {
+            echo "## parser WASM v${{ inputs.version }}"
+            echo
+            cat releases/parser-wasm.lock.json
+          } >> "$GITHUB_STEP_SUMMARY"
