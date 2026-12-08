@@ -11,7 +11,7 @@ documentation = "https://stellar-governance-guardians.github.io/soroban-governan
 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
-serde_json = "1.0.151"
+serde_json = "1.0.157"
 thiserror = "2"
 
 # Verified latest stable on crates.io 2026-10-05
