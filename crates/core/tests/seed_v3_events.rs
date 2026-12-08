@@ -77,7 +77,7 @@ fn meta_events(meta: &TransactionMeta) -> Vec<&ContractEvent> {
             // `events` array holds transaction-level events (fee transfers on
             // the native asset contract), so both are read here and the served
             // contract set filters them.
-            for operation in v4.operations.iter() {
+            for operation in &v4.operations {
                 out.extend(operation.events.iter());
             }
             out.extend(v4.events.iter().map(|e| &e.event));
