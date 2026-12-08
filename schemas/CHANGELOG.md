@@ -33,6 +33,19 @@ A pin is bumped only by a PR that shows the diff and re-runs the contract tests
 - The governance-v1 SDL is unchanged; consumers must not change their schema
   pins for this parser release.
 
+## v1.1.0 — 2026-12-08 (additive)
+
+- Added list queries `proposals(governorContract, state, first, after)` and
+  `delegates(first, after)`, both keyset-paginated.
+- Added `ProposalState`, `TallySource`, `VoteSupport` enums and the
+  `ProposalTally`, `Vote`, `ProposalSummary`, `ProposalEdge`,
+  `ProposalConnection`, `DelegateEdge`, `DelegateConnection` types.
+- Added `DecodedProposal.title`, `.description`, `.state`, `.createdLedger`,
+  `.voteStart`, `.voteEnd`, `.tally`, `.votes`, `.riskFlags`.
+- Nothing was removed or retyped; `schemas/governance-v1.baseline.graphql` is
+  untouched and `scripts/check-schema-additive.py` passes.
+- Consumers keep their `schema.lock` pins until they merge the matching pin bump.
+
 ### How to change it
 
 1. Add the new field / type / enum value — never remove or retype inside v1.
