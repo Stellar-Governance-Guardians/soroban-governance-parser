@@ -104,7 +104,14 @@ pub enum Script3Action {
     /// `Settings(GovernorSettings)` — governance parameters.
     Settings(GovernorSettings),
     /// `Council(Address)` — changes the council/council-gated authority.
-    Council(String),
+    ///
+    /// Named rather than a newtype because the enum is internally tagged: a
+    /// newtype over a string cannot be serialized by serde, and a proposal
+    /// carrying this action must not fail to render.
+    Council {
+        /// The new council address, `G...`.
+        address: String,
+    },
     /// `Snapshot` — no payload.
     Snapshot,
     /// A variant we do not know. Fail-closed: preserved verbatim, never guessed.
@@ -294,7 +301,9 @@ pub fn decode_action(v: &ScVal) -> Result<Script3Action, AdapterError> {
             })?)
         }
         "Settings" => Script3Action::Settings(decode_settings(payload)?),
-        "Council" => Script3Action::Council(want_address(payload)?),
+        "Council" => Script3Action::Council {
+            address: want_address(payload)?,
+        },
         "Snapshot" => Script3Action::Snapshot,
         other => Script3Action::Unknown {
             symbol: other.to_owned(),
@@ -683,10 +692,10 @@ impl Script3Adapter {
                 decoding: DecodingStatus::Verified,
                 risk: classify_verified("set_config"),
             }],
-            Script3Action::Council(addr) => vec![DecodedCall {
+            Script3Action::Council { address } => vec![DecodedCall {
                 contract_id: GOVERNOR_CONTRACT_ID.to_owned(),
                 function_name: "council".to_owned(),
-                arguments: serde_json::json!({ "council": addr }),
+                arguments: serde_json::json!({ "council": address }),
                 decoding: DecodingStatus::Verified,
                 risk: classify_verified("set_admin"),
             }],
