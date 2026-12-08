@@ -224,7 +224,7 @@ fn expectations() -> Vec<Expected> {
 }
 
 fn adapter() -> Script3Adapter {
-    Script3Adapter
+    Script3Adapter::pinned()
 }
 
 // --- the differential tests ---------------------------------------------------
@@ -290,7 +290,7 @@ fn every_proposal_state_matches_the_captured_on_chain_read() {
                 );
             }
             (Action::Upgrade, Script3Action::Upgrade(_)) => {}
-            (Action::Council, Script3Action::Council(addr)) => {
+            (Action::Council, Script3Action::Council { address: addr }) => {
                 assert!(addr.starts_with('G'), "{} council address", e.suffix);
             }
             (want, got) => panic!(

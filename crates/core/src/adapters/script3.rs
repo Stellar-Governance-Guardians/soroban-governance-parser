@@ -35,8 +35,10 @@ use crate::types::{DecodedCall, DecodedProposal, DecodingStatus, NormalizedEvent
 /// Stable adapter identifier.
 pub const ADAPTER_NAME: &str = "script3-soroban-governor";
 
-/// The governor contract deployed and seeded on testnet, registered in
-/// `deployments.json` under `contracts.testnet.seedV2Script3.script3Governor`.
+/// The governor contract this build claims by default: the one deployed and
+/// seeded on testnet, registered in `deployments.json` under
+/// `contracts.testnet.seedV2Script3.script3Governor`. Other deployments of the
+/// same source are served by `Script3Adapter::for_contract`.
 pub const GOVERNOR_CONTRACT_ID: &str = "CCKGJBCBBYNWCMSBPV67DFIG3OL72RLDKNGHWJQCR5NASAUHOQRNLEDX";
 
 /// The votes/token contract the governor reads power from.
@@ -102,7 +104,14 @@ pub enum Script3Action {
     /// `Settings(GovernorSettings)` — governance parameters.
     Settings(GovernorSettings),
     /// `Council(Address)` — changes the council/council-gated authority.
-    Council(String),
+    ///
+    /// Named rather than a newtype because the enum is internally tagged: a
+    /// newtype over a string cannot be serialized by serde, and a proposal
+    /// carrying this action must not fail to render.
+    Council {
+        /// The new council address, `G...`.
+        address: String,
+    },
     /// `Snapshot` — no payload.
     Snapshot,
     /// A variant we do not know. Fail-closed: preserved verbatim, never guessed.
@@ -292,7 +301,9 @@ pub fn decode_action(v: &ScVal) -> Result<Script3Action, AdapterError> {
             })?)
         }
         "Settings" => Script3Action::Settings(decode_settings(payload)?),
-        "Council" => Script3Action::Council(want_address(payload)?),
+        "Council" => Script3Action::Council {
+            address: want_address(payload)?,
+        },
         "Snapshot" => Script3Action::Snapshot,
         other => Script3Action::Unknown {
             symbol: other.to_owned(),
@@ -383,9 +394,41 @@ pub fn decode_vote_count(v: &ScVal) -> Result<VoteCount, AdapterError> {
 
 // --- the adapter ---------------------------------------------------------------
 
-/// Adapter for the pinned Script3 `soroban-governor`.
-#[derive(Debug, Clone, Copy, Default)]
-pub struct Script3Adapter;
+/// The Script3 soroban-governor adapter, bound to one governor contract.
+///
+/// The event shapes are determined by the pinned `soroban-governor` source, not
+/// by the deployment, so the adapter can serve any deployment of that source.
+/// The contract id is carried explicitly because attribution must be per
+/// contract: two deployments of the same code are different governors, and a
+/// contract id is the only thing that distinguishes them on chain.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Script3Adapter {
+    governor_contract_id: std::borrow::Cow<'static, str>,
+}
+
+impl Script3Adapter {
+    /// The deployment recorded in `deployments.json`
+    /// (`contracts.testnet.seedV2Script3.script3Governor`).
+    #[must_use]
+    pub const fn pinned() -> Self {
+        Self {
+            governor_contract_id: std::borrow::Cow::Borrowed(GOVERNOR_CONTRACT_ID),
+        }
+    }
+
+    /// An adapter for another deployment of the same governor source.
+    pub fn for_contract(contract_id: impl Into<std::borrow::Cow<'static, str>>) -> Self {
+        Self {
+            governor_contract_id: contract_id.into(),
+        }
+    }
+
+    /// The governor contract this adapter claims events for.
+    #[must_use]
+    pub fn governor_contract_id(&self) -> &str {
+        self.governor_contract_id.as_ref()
+    }
+}
 
 impl GovernorAdapter for Script3Adapter {
     fn name(&self) -> &'static str {
@@ -399,7 +442,7 @@ impl GovernorAdapter for Script3Adapter {
     /// Unknown symbols return `false` (never `true` on a guess), so the
     /// pipeline falls back to `unverified`.
     fn matches_event(&self, event: &RawEvent<'_>) -> bool {
-        if event.contract_id != GOVERNOR_CONTRACT_ID {
+        if event.contract_id != self.governor_contract_id.as_ref() {
             return false;
         }
         let Some(first) = event.topics.first() else {
@@ -649,10 +692,10 @@ impl Script3Adapter {
                 decoding: DecodingStatus::Verified,
                 risk: classify_verified("set_config"),
             }],
-            Script3Action::Council(addr) => vec![DecodedCall {
+            Script3Action::Council { address } => vec![DecodedCall {
                 contract_id: GOVERNOR_CONTRACT_ID.to_owned(),
                 function_name: "council".to_owned(),
-                arguments: serde_json::json!({ "council": addr }),
+                arguments: serde_json::json!({ "council": address }),
                 decoding: DecodingStatus::Verified,
                 risk: classify_verified("set_admin"),
             }],

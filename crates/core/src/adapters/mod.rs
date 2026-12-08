@@ -8,7 +8,7 @@ use crate::adapter::GovernorAdapter;
 use openzeppelin::OpenZeppelinAdapter;
 use script3::Script3Adapter;
 
-static SCRIPT3: Script3Adapter = Script3Adapter;
+static SCRIPT3: Script3Adapter = Script3Adapter::pinned();
 static OPENZEPPELIN: OpenZeppelinAdapter = OpenZeppelinAdapter;
 
 /// Every adapter this build knows, in selection order. Adapters are matched
