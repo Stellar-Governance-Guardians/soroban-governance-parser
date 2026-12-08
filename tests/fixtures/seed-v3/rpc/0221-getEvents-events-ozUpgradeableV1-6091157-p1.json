@@ -1,0 +1,32 @@
+{
+  "capturedAtUtc": "2026-12-05T14:14:11.849Z",
+  "request": {
+    "method": "getEvents",
+    "params": {
+      "startLedger": 6091157,
+      "filters": [
+        {
+          "type": "contract",
+          "contractIds": [
+            "CB5N6VDOSBVJQWPXJTE226C4ZO7C7NVN6J4PL3L66RONA6BM66GG5X6O"
+          ]
+        }
+      ],
+      "pagination": {
+        "limit": 200
+      }
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 221220,
+    "result": {
+      "events": [],
+      "cursor": "0026161852685746175-4294967295",
+      "latestLedger": 6091280,
+      "oldestLedger": 5970321,
+      "latestLedgerCloseTime": "1796480048",
+      "oldestLedgerCloseTime": "1795875249"
+    }
+  }
+}

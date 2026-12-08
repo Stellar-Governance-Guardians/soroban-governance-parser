@@ -1,0 +1,19 @@
+{
+  "capturedAtUtc": "2026-12-05T14:02:56.984Z",
+  "request": {
+    "method": "getHealth",
+    "params": {}
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 1000,
+    "result": {
+      "status": "healthy",
+      "latestLedger": 6091145,
+      "latestLedgerCloseTime": "1796479373",
+      "oldestLedger": 5970186,
+      "oldestLedgerCloseTime": "1795874574",
+      "ledgerRetentionWindow": 120960
+    }
+  }
+}
