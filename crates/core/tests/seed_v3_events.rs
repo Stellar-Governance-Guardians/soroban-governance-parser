@@ -72,8 +72,14 @@ fn meta_events(meta: &TransactionMeta) -> Vec<&ContractEvent> {
             }
         }
         TransactionMeta::V4(v4) => {
-            // Protocol 23+ moves contract events to transaction-level events;
-            // each one wraps a ContractEvent.
+            // Protocol 23: contract events emitted by a call live in the
+            // per-operation meta (`operations[].events`). The top-level
+            // `events` array holds transaction-level events (fee transfers on
+            // the native asset contract), so both are read here and the served
+            // contract set filters them.
+            for operation in v4.operations.iter() {
+                out.extend(operation.events.iter());
+            }
             out.extend(v4.events.iter().map(|e| &e.event));
         }
         _ => {}
