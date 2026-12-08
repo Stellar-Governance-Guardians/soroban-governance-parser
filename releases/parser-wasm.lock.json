@@ -1,11 +1,11 @@
 {
   "$comment": "Release lock for the parser WASM package. The README states this sha256; scripts/check-wasm-release.sh checks the two agree, offline. The asset is the GitHub Release asset, not committed to git.",
-  "version": "0.1.0-alpha.3",
-  "tag": "v0.1.0-alpha.3",
-  "assetName": "sgg-parser-wasm-0.1.0-alpha.3.tgz",
-  "assetUrl": "https://github.com/Stellar-Governance-Guardians/soroban-governance-parser/releases/download/v0.1.0-alpha.3/sgg-parser-wasm-0.1.0-alpha.3.tgz",
-  "sha256": "1869a44575d9448b24d2d3fd39c9d017219d936f866d9b28ad9e2636153c23b7",
-  "bytes": 300596,
+  "version": "0.1.0-alpha.4",
+  "tag": "v0.1.0-alpha.4",
+  "assetName": "sgg-parser-wasm-0.1.0-alpha.4.tgz",
+  "assetUrl": "https://github.com/Stellar-Governance-Guardians/soroban-governance-parser/releases/download/v0.1.0-alpha.4/sgg-parser-wasm-0.1.0-alpha.4.tgz",
+  "sha256": "1b6aaf62e14085586b1980bb0a22ddb850dc23ab46160eb7622cea6123c414c0",
+  "bytes": 304068,
   "targets": [
     "nodejs",
     "web"

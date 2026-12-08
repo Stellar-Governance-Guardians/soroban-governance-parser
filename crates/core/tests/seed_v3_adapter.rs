@@ -24,8 +24,11 @@ use soroban_governance_core::adapters::script3::{
 use soroban_governance_core::types::DecodingStatus;
 use stellar_xdr::{Limits, ReadXdr, ScVal};
 
-/// `contracts.testnet.seedV3.script3Governor` in `deployments.json`, deployed at
-/// ledger 6091153 (see `tests/fixtures/seed-v3/README.md`).
+/// The `script3Governor` deployed by the seed-v3 capture at ledger 6091153;
+/// the contract table in `tests/fixtures/seed-v3/README.md` records it with the
+/// deploy transaction. It is deliberately absent from `deployments.json`, which
+/// still lists only the seeded seed-v2 deployment, so this test binds the id
+/// explicitly instead of pretending the registry knows it.
 const SEED_V3_GOVERNOR: &str = "CAH7DDNS6BH5TI7ENGCXA54ONVQAI3DDF3JYPQLBHEAAVK34VQEQNBSI";
 
 fn corpus_dir() -> PathBuf {
