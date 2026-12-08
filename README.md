@@ -29,7 +29,7 @@
 | Crates | `crates/core` (sans-IO pipeline), `crates/wasm` (bindings), `crates/cli` (`sgp` operator CLI) |
 | Cross-repo contract | `schemas/governance-v1.graphql` + `schema-v1.json`, v1 additive-only |
 | Supported governors | Script3 (calldata, events, tallies) and OpenZeppelin (calldata, proposal state) — [real deployments and what was verified](docs/supported-governors.md) |
-| WASM package | `sgg-parser-wasm-0.1.0-alpha.3.tgz` — GitHub pre-release with a reproducible sha256, not on npm or crates.io |
+| WASM package | `sgg-parser-wasm-0.1.0-alpha.4.tgz` — GitHub pre-release with a reproducible sha256, not on npm or crates.io |
 | Evidence | 96 offline tests, captured testnet proposals 0–5 and OZ `o1`–`o6`, 259 raw RPC fixtures ([evidence table](#verified-evidence-live-stellar-testnet-2026-10-05)) |
 | Documentation | <https://stellar-governance-guardians.github.io/soroban-governance-parser/> |
 | Suite | [parser](https://github.com/Stellar-Governance-Guardians/soroban-governance-parser) → [indexer](https://github.com/Stellar-Governance-Guardians/governance-event-indexer) → [dashboard](https://github.com/Stellar-Governance-Guardians/delegate-portal-dashboard) |
@@ -170,17 +170,17 @@ both the `nodejs` and `web` targets, packaged in one archive for the dashboard.
 
 | | |
 |---|---|
-| release | GitHub **pre-release** `v0.1.0-alpha.3` (not on npm or crates.io) |
-| asset | `sgg-parser-wasm-0.1.0-alpha.3.tgz` |
-| sha256 | `1869a44575d9448b24d2d3fd39c9d017219d936f866d9b28ad9e2636153c23b7` |
+| release | GitHub **pre-release** `v0.1.0-alpha.4` (not on npm or crates.io) |
+| asset | `sgg-parser-wasm-0.1.0-alpha.4.tgz` |
+| sha256 | `1b6aaf62e14085586b1980bb0a22ddb850dc23ab46160eb7622cea6123c414c0` |
 | lock | [`releases/parser-wasm.lock.json`](releases/parser-wasm.lock.json) |
 
 Rebuild it deterministically (sorted tar entries, zeroed mtimes, `gzip -n`), so
 the sha256 is stable:
 
 ```bash
-scripts/wasm/package-release.sh 0.1.0-alpha.3
-sha256sum sgg-parser-wasm-0.1.0-alpha.3.tgz   # must equal the lock file
+scripts/wasm/package-release.sh 0.1.0-alpha.4
+sha256sum sgg-parser-wasm-0.1.0-alpha.4.tgz   # must equal the lock file
 ```
 
 `scripts/check-wasm-release.py` (a PR-gate claim) checks that the README's

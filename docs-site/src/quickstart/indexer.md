@@ -50,7 +50,7 @@ not on a missing parser export; see [Honest limitations](../limitations.md).
 
 | Pin | Artifact |
 |---|---|
-| `parser.lock` | WASM release asset `v0.1.0-alpha.3` (sha256 `1869a445…`) |
+| `parser.lock` | WASM release asset `v0.1.0-alpha.4` (sha256 `1869a445…`) |
 | `schema.lock` | `governance-v1.graphql` @ parser `ba3bf1a3…` (sha256 `cfbd85a8…`) |
 | `registry.lock` | `deployments.json` @ the same parser commit |
 

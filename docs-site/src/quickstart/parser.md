@@ -46,8 +46,8 @@ node crates/wasm/js-tests/browser.test.mjs
 ```
 
 The exported surface is listed on [WASM usage](../parser/wasm-usage.md). The
-current release is `v0.1.0-alpha.3` with sha256
-`1869a44575d9448b24d2d3fd39c9d017219d936f866d9b28ad9e2636153c23b7`; the release
+current release is `v0.1.0-alpha.4` with sha256
+`1b6aaf62e14085586b1980bb0a22ddb850dc23ab46160eb7622cea6123c414c0`; the release
 lock file is `releases/parser-wasm.lock.json`.
 
 ## Known gaps
