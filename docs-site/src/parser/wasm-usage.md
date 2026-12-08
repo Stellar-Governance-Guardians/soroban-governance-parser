@@ -8,9 +8,9 @@ in one tarball, and consumed by content pin rather than by version range.
 
 | Field | Value |
 |---|---|
-| Version | `0.1.0-alpha.2` |
-| Asset | `sgg-parser-wasm-0.1.0-alpha.2.tgz` |
-| sha256 | `65193e43642f55abd083e2283aa5ed3caee5839c40a74c7b3f30398ea3ec0629` |
+| Version | `0.1.0-alpha.3` |
+| Asset | `sgg-parser-wasm-0.1.0-alpha.3.tgz` |
+| sha256 | `1869a44575d9448b24d2d3fd39c9d017219d936f866d9b28ad9e2636153c23b7` |
 | Bytes | 283,043 |
 | Targets | `nodejs`, `web` |
 | Schema | `v1` |
